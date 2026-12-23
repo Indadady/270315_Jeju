@@ -63,48 +63,73 @@
         @media print {
             @page { size: A4 portrait; margin: 10mm 10mm; }
             * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-            html, body { background: #fff !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+            html, body { background: #fff !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; font-family: 'Noto Sans KR', sans-serif; }
             a[href]:after { content: none !important; }
             body > *:not(#print-area) { display: none !important; }
             .print-hidden, .no-print, header, footer, section, nav, #map, #tm-inquiry-modal, #guidebook-lock-modal, #toast, #event-day-bar { display: none !important; }
-            #print-area { display: block !important; width: 100% !important; background: #fff; }
-            .print-page-container { width: 100%; }
+            #print-area { display: block !important; width: 100% !important; background: #fff; color: #1e293b; }
+            .print-page-container, .print-pack.print-page-2 {
+                width: 100%;
+                height: 272mm;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
+                overflow: hidden;
+            }
+            .print-page-container { page-break-after: always; break-after: page; }
             .print-pack.print-page-2 { page-break-before: always; break-before: page; }
-            .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
-            .print-header .logo img { height: 28px; }
-            .print-header .doc-info { text-align: right; font-size: 10px; color: #475569; }
-            .print-title-section { text-align: center; margin-bottom: 8px; }
-            .print-title-section h1 { font-size: 18px; font-weight: 800; margin: 0; }
-            .print-overview-slim { display: flex; justify-content: space-between; gap: 8px; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 11px; }
-            .print-overview-slim .label { font-weight: 800; color: #004098; margin-right: 4px; }
-            .print-table { width: 100%; border-collapse: collapse; font-size: 10.5px; table-layout: fixed; border: 1.5px solid #1e293b; }
-            .print-table th, .print-table td { border: 1px solid #1e293b; padding: 6px 8px; vertical-align: top; word-break: keep-all; }
-            .print-table th { background: #f8fafc !important; text-align: center; font-weight: 800; color: #004098; }
-            .print-table tr { page-break-inside: avoid; }
-            .print-col-date { width: 12%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
-            .print-col-desc { width: 72%; }
+            .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 8px; flex: 0 0 auto; }
+            .print-header .logo img { height: 34px; object-fit: contain; }
+            .print-header .doc-info { text-align: right; font-size: 12px; color: #475569; line-height: 1.4; }
+            .print-title-section { text-align: center; margin-bottom: 4px; flex: 0 0 auto; }
+            .print-title-section h1 { font-size: 22px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; margin: 0; }
+            .print-title-sub { text-align: center; font-size: 11.5px; color: #475569; font-weight: 600; margin: 0 0 8px; flex: 0 0 auto; }
+            .print-overview-slim { display: flex; justify-content: space-between; gap: 10px; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 12.5px; flex: 0 0 auto; }
+            .print-overview-slim > div { display: flex; gap: 6px; align-items: baseline; }
+            .print-overview-slim .label { font-weight: 800; color: #004098; white-space: nowrap; }
+            .print-table { width: 100%; flex: 1 1 auto; min-height: 0; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; border: 2px solid #1e293b; margin-bottom: 8px; }
+            .print-table th, .print-table td { border: 1px solid #1e293b; padding: 7px 10px; vertical-align: top; word-break: keep-all; }
+            .print-table th { background: #f8fafc !important; text-align: center; font-weight: 800; color: #1e293b; font-size: 13px; padding: 7px; }
+            .print-table tbody tr { height: 33.33%; }
+            .print-table tr, .print-table td { page-break-inside: avoid; }
+            .print-day-divider td { border-top: 2px solid #1e293b !important; }
+            .print-col-date { width: 14%; text-align: center; font-weight: 800; background: #f8fafc !important; vertical-align: middle; font-size: 12.5px; line-height: 1.4; }
+            .print-col-desc { width: 70%; }
             .print-col-meal { width: 16%; vertical-align: middle; }
-            .print-desc-list { list-style: none; margin: 4px 0; padding: 0; }
-            .print-desc-list li { position: relative; padding-left: 12px; margin-bottom: 3px; line-height: 1.45; }
-            .print-desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 3px; color: #004098; }
-            .print-hotel-info { font-size: 10px; font-weight: 700; margin-top: 4px; }
-            .print-meal-simple { display: flex; gap: 4px; font-size: 10px; margin-bottom: 3px; }
-            .print-meal-simple strong { color: #004098; width: 16px; }
-            .print-remarks { font-size: 10px; color: #475569; margin: 8px 0; line-height: 1.5; }
-            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 6px 8px; background: #f8fafc !important; border: 1px solid #cbd5e1; font-size: 10px; }
+            .print-time-flow { margin-bottom: 4px; font-weight: 600; line-height: 1.4; }
+            .print-time-tag { display: inline-block; color: #004098; font-weight: 800; margin-right: 6px; }
+            .print-highlight { font-weight: 800; color: #0f172a; }
+            .print-desc-list { list-style: none; margin: 4px 0 6px; padding: 0 0 0 4px; }
+            .print-desc-list li { position: relative; padding-left: 13px; margin-bottom: 3px; line-height: 1.42; }
+            .print-desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 4px; color: #004098; }
+            .print-hotel-divider { border: 0; border-top: 1px dashed #94a3b8; margin: 6px 0 5px; }
+            .print-hotel-info { font-size: 12.5px; color: #0f172a; font-weight: 800; }
+            .print-hotel-info i { color: #004098; margin-right: 6px; }
+            .print-meal-wrapper { display: flex; flex-direction: column; gap: 10px; justify-content: center; height: 100%; text-align: left; padding-left: 2px; }
+            .print-meal-simple { display: flex; align-items: flex-start; font-size: 12px; color: #1e293b; line-height: 1.35; }
+            .print-meal-simple strong { color: #004098; margin-right: 4px; width: 22px; flex-shrink: 0; }
+            .print-meal-menu { display: flex; flex-direction: column; min-width: 0; }
+            .print-meal-sub { display: block; font-size: 11px; margin-top: 1px; color: #475569; }
+            .print-remarks { font-size: 11px; color: #475569; text-align: right; font-weight: 600; line-height: 1.45; margin: 0 0 6px; flex: 0 0 auto; }
+            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding: 6px 8px; background: #f8fafc !important; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 11px; margin-bottom: 6px; flex: 0 0 auto; }
             .print-contacts .pc-role { font-weight: 800; color: #004098; margin-right: 4px; }
-            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-            .print-pack-card { border: 1.5px solid #1e293b; border-radius: 6px; padding: 10px 12px; }
-            .print-pack-card h2 { font-size: 13px; font-weight: 800; color: #004098; margin: 0 0 8px; }
-            .print-check-item { display: flex; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
-            .print-check-box { width: 12px; height: 12px; border: 1.5px solid #004098; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
-            .print-qr-box { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border: 1.5px solid #1e293b; border-radius: 6px; background: #f8fafc !important; }
-            .print-qr-box img { width: 32mm; height: 32mm; border: 1px solid #1e293b; background: #fff; }
-            .print-qr-box strong { color: #004098; display: block; margin-bottom: 4px; }
-            .print-qr-url { color: #475569; font-size: 12px; }
-            .print-checkin-box { border: 1.5px solid #1e293b; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; }
-            .print-checkin-box h2 { font-size: 13px; font-weight: 800; color: #004098; margin: 0 0 6px; }
-            .print-checkin-box p { font-size: 11px; line-height: 1.5; margin: 0 0 3px; }
+            .print-footer-box { margin-top: 0; padding-top: 6px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-end; flex: 0 0 auto; }
+            .print-brand-link { font-size: 11px; color: #6c757d; }
+            .print-manager-info { text-align: right; border-left: 3px solid #004098; padding-left: 12px; }
+            .print-manager-info .names { color: #0f172a; font-weight: 800; font-size: 13px; line-height: 1.45; }
+            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; margin: 4px 0 12px; flex: 1 1 auto; min-height: 0; }
+            .print-pack-card { border: 1.5px solid #1e293b; border-radius: 6px; padding: 14px 16px; }
+            .print-pack-card h2 { font-size: 15px; font-weight: 800; color: #004098; margin: 0 0 10px; }
+            .print-check-item { display: flex; gap: 8px; font-size: 13.5px; font-weight: 600; margin-bottom: 8px; line-height: 1.45; }
+            .print-check-box { width: 14px; height: 14px; border: 1.5px solid #004098; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+            .print-qr-box { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border: 1.5px solid #1e293b; border-radius: 6px; background: #f8fafc !important; flex: 0 0 auto; }
+            .print-qr-box img { width: 34mm; height: 34mm; border: 1px solid #1e293b; background: #fff; }
+            .print-qr-box strong { color: #004098; display: block; margin-bottom: 6px; font-size: 16px; }
+            .print-qr-box p { font-size: 13px; line-height: 1.5; margin: 0 0 6px; font-weight: 600; }
+            .print-qr-url { color: #475569; font-size: 12.5px; }
+            .print-checkin-box { border: 1.5px solid #1e293b; border-radius: 6px; padding: 12px 14px; margin: 0 0 14px; }
+            .print-checkin-box h2 { font-size: 15px; font-weight: 800; color: #004098; margin: 0 0 8px; }
+            .print-checkin-box p { font-size: 12.5px; line-height: 1.55; margin: 0 0 4px; }
         }
     </style>
 </head>
@@ -627,88 +652,126 @@
 <div id="print-area">
     <div class="print-page-container">
         <div class="print-header">
-            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker"></div>
-            <div class="doc-info">문서번호: TM-270315-JEJU · 1/2</div>
+            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고"></div>
+            <div class="doc-info">문서번호: TM-270315-JEJU<br>1 / 2</div>
         </div>
         <div class="print-title-section"><h1>봄 제주 2박 3일 일정표</h1></div>
-        <p class="print-remarks" style="text-align:center">※ 본 일정표는 모집 안내 초안이며, 항공·현지 기상 및 교통 상황에 따라 유연하게 진행됩니다.</p>
+        <p class="print-title-sub">모집 안내 초안 · 항공·현지 사정에 따라 순서가 조정될 수 있습니다</p>
         <div class="print-overview-slim">
-            <div><span class="label">구분</span>모집 안내</div>
-            <div><span class="label">일정</span>2027.03.15(월)~03.17(수)</div>
-            <div><span class="label">항공</span>원주 또는 청주 ↔ 제주</div>
+            <div><span class="label">행사기간</span>2027. 03. 15 (월) ~ 03. 17 (수)</div>
+            <div><span class="label">이용항공</span>원주 또는 청주 ↔ 제주</div>
             <div><span class="label">숙소</span>아모렉스 · 2인1실</div>
         </div>
         <table class="print-table">
-            <thead><tr><th class="print-col-date">일자</th><th class="print-col-desc">상세 일정</th><th class="print-col-meal">식사</th></tr></thead>
+            <thead>
+                <tr>
+                    <th class="print-col-date">일자</th>
+                    <th class="print-col-desc">상세 일정 및 동선</th>
+                    <th class="print-col-meal">식사</th>
+                </tr>
+            </thead>
             <tbody>
-                <tr>
-                    <td class="print-col-date">1일차<br>3/15(월)</td>
-                    <td>
+                <tr class="print-day-divider">
+                    <td class="print-col-date"><strong>1일차</strong><br>3/15 (월)</td>
+                    <td class="print-col-desc">
+                        <div class="print-time-flow"><span class="print-time-tag">오전</span> 원주공항 또는 청주공항 집결 · 탑승 수속 <span class="print-highlight">★신분증 원본</span></div>
+                        <div class="print-time-flow"><span class="print-time-tag">도착</span> 제주공항 · 기사님 미팅 후 전용차량 이동</div>
                         <ul class="print-desc-list">
-                            <li>원주공항 또는 청주공항 집결 · 신분증 원본</li>
-                            <li>제주공항 도착 후 기사님 미팅</li>
-                            <li>무지개해안도로</li>
-                            <li>중식 후 카멜리아힐</li>
-                            <li>난타공연</li>
-                            <li>석식 후 아모렉스 체크인</li>
+                            <li>공항과 가까운 해안 산책 <span class="print-highlight">무지개해안도로</span></li>
+                            <li>중식 <span class="print-highlight">갈치조림&amp;고등어구이</span></li>
+                            <li>서귀포 동백 정원 <span class="print-highlight">카멜리아힐</span></li>
+                            <li>전용관 관람 <span class="print-highlight">난타공연</span></li>
+                            <li>석식 <span class="print-highlight">회정식</span></li>
+                            <li>일정 종료 후 숙소 체크인 및 휴식</li>
                         </ul>
-                        <div class="print-hotel-info">숙소 : 아모렉스 (2인1실)</div>
+                        <hr class="print-hotel-divider">
+                        <div class="print-hotel-info"><i class="fa-solid fa-bed"></i> 호텔명 : 아모렉스 리조트 (2인1실 기준 · 2박)</div>
                     </td>
-                    <td>
-                        <div class="print-meal-simple"><strong>중</strong>갈치조림&amp;고등어구이</div>
-                        <div class="print-meal-simple"><strong>석</strong>회정식</div>
+                    <td class="print-col-meal">
+                        <div class="print-meal-wrapper">
+                            <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">-</div></div>
+                            <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">갈치조림&amp;<br>고등어구이</div></div>
+                            <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">회정식</div></div>
+                        </div>
                     </td>
                 </tr>
-                <tr>
-                    <td class="print-col-date">2일차<br>3/16(화)</td>
-                    <td>
+                <tr class="print-day-divider">
+                    <td class="print-col-date"><strong>2일차</strong><br>3/16 (화)</td>
+                    <td class="print-col-desc">
+                        <div class="print-time-flow"><span class="print-time-tag">오전</span> 숙소에서 관광 출발 · 조식은 숙박 조건 확인 후 안내</div>
                         <ul class="print-desc-list">
-                            <li>숙소 출발</li>
-                            <li>우도 (기상·배편에 따라 변동 가능)</li>
-                            <li>중식 후 아쿠아플라넷</li>
-                            <li>흑옥 (장소 확인 후 안내)</li>
-                            <li>석식 후 숙소</li>
+                            <li>성산포항 배편으로 들어가는 섬 속의 섬 <span class="print-highlight">우도</span> · 기상·배편에 따라 변동 가능</li>
+                            <li>중식 <span class="print-highlight">한정식</span></li>
+                            <li>실내 수족관 관람 <span class="print-highlight">아쿠아플라넷</span></li>
+                            <li><span class="print-highlight">흑옥</span> · 장소와 관람 내용은 확인 후 안내</li>
+                            <li>석식 <span class="print-highlight">흑돼지구이</span><span class="print-meal-sub">1.5인분</span></li>
+                            <li>일정 종료 후 숙소 복귀 및 휴식</li>
                         </ul>
-                        <div class="print-hotel-info">숙소 : 아모렉스 (2인1실)</div>
+                        <hr class="print-hotel-divider">
+                        <div class="print-hotel-info"><i class="fa-solid fa-bed"></i> 호텔명 : 아모렉스 리조트 (2인1실 기준 · 2박)</div>
                     </td>
-                    <td>
-                        <div class="print-meal-simple"><strong>조</strong>숙소 안내</div>
-                        <div class="print-meal-simple"><strong>중</strong>한정식</div>
-                        <div class="print-meal-simple"><strong>석</strong>흑돼지구이 1.5인분</div>
+                    <td class="print-col-meal">
+                        <div class="print-meal-wrapper">
+                            <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">숙소 안내</div></div>
+                            <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">한정식</div></div>
+                            <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">흑돼지구이<span class="print-meal-sub">1.5인분</span></div></div>
+                        </div>
                     </td>
                 </tr>
-                <tr>
-                    <td class="print-col-date">3일차<br>3/17(수)</td>
-                    <td>
+                <tr class="print-day-divider">
+                    <td class="print-col-date"><strong>3일차</strong><br>3/17 (수)</td>
+                    <td class="print-col-desc">
+                        <div class="print-time-flow"><span class="print-time-tag">오전</span> 체크아웃 후 출발 · 귀국 항공 시각에 맞춰 순서 조정 가능</div>
                         <ul class="print-desc-list">
-                            <li>체크아웃 후 쇼핑 (장소 추후 안내)</li>
-                            <li>선녀와나무꾼</li>
-                            <li>성읍민속마을</li>
-                            <li>중식 후 에코랜드</li>
-                            <li>제주공항 이동 · 원주 또는 청주 도착</li>
+                            <li>제주 특산물 <span class="print-highlight">쇼핑</span> · 방문 장소는 추후 안내</li>
+                            <li>실내 테마 공간 <span class="print-highlight">선녀와나무꾼</span></li>
+                            <li>초가와 돌담길 <span class="print-highlight">성읍민속마을</span></li>
+                            <li>중식 <span class="print-highlight">흑돼지고사리 주물럭</span></li>
+                            <li>곶자왈 숲 궤도열차 <span class="print-highlight">에코랜드</span></li>
+                            <li>제주공항 이동 · 배정 항공편으로 원주 또는 청주 도착</li>
                         </ul>
+                        <div class="print-time-flow" style="margin-top:8px"><span class="print-time-tag">귀가</span> 항공 편명·시각은 배정 후 안내</div>
                     </td>
-                    <td>
-                        <div class="print-meal-simple"><strong>조</strong>숙소 안내</div>
-                        <div class="print-meal-simple"><strong>중</strong>흑돼지고사리 주물럭</div>
-                        <div class="print-meal-simple"><strong>석</strong>-</div>
+                    <td class="print-col-meal">
+                        <div class="print-meal-wrapper">
+                            <div class="print-meal-simple"><strong>조:</strong><div class="print-meal-menu">숙소 안내</div></div>
+                            <div class="print-meal-simple"><strong>중:</strong><div class="print-meal-menu">흑돼지고사리<br>주물럭</div></div>
+                            <div class="print-meal-simple"><strong>석:</strong><div class="print-meal-menu">-</div></div>
+                        </div>
                     </td>
                 </tr>
             </tbody>
         </table>
-        <p class="print-remarks">항공 편명·시각, 쇼핑 장소, 흑옥 방문지는 모집 진행에 맞춰 안내합니다. 원주 현재 귀국 참고 시각이 이르면 3일차 오후 순서가 조정될 수 있습니다.</p>
+        <div class="print-remarks">
+            ※ 상기 일정은 항공기 운항 및 현지 기상·교통 사정에 따라 변경될 수 있습니다.<br>
+            ※ 국내선 탑승 시 주민등록증, 운전면허증, 여권 가운데 하나를 원본으로 지참해 주세요.<br>
+            ※ 원주 현재 참고 귀국 시각이 이르면 3일차 오후 순서가 조정될 수 있습니다.
+        </div>
         <div class="print-contacts">
             <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
             <span><span class="pc-role">대표</span>조혁 이사 010-4249-4026</span>
             <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+            <span><span class="pc-role">숙소</span>아모렉스 064-711-0125</span>
+        </div>
+        <div class="print-footer-box">
+            <div class="print-brand-link">[System Powered by TOURMAKER]</div>
+            <div class="print-manager-info">
+                <div class="names">담당자 : 정두영 이사 010-3841-1361<br>조혁 이사 010-4249-4026</div>
+            </div>
         </div>
     </div>
     <div class="print-pack print-page-2">
         <div class="print-header">
-            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker"></div>
-            <div class="doc-info">문서번호: TM-270315-JEJU · 2/2</div>
+            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="투어메이커 로고"></div>
+            <div class="doc-info">문서번호: TM-270315-JEJU<br>2 / 2</div>
         </div>
         <div class="print-title-section"><h1>여행 준비물</h1></div>
+        <p class="print-title-sub">스마트 가이드북과 함께 챙겨 주세요</p>
+        <div class="print-overview-slim">
+            <div><span class="label">행사기간</span>2027. 03. 15 (월) ~ 03. 17 (수)</div>
+            <div><span class="label">이용항공</span>원주 또는 청주 ↔ 제주</div>
+            <div><span class="label">숙소</span>아모렉스 · 2인1실</div>
+        </div>
         <div class="print-pack-grid">
             <div class="print-pack-card">
                 <h2>서류·탑승</h2>
@@ -754,6 +817,12 @@
             <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
             <span><span class="pc-role">대표</span>조혁 이사 010-4249-4026</span>
             <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+        </div>
+        <div class="print-footer-box">
+            <div class="print-brand-link">[System Powered by TOURMAKER]</div>
+            <div class="print-manager-info">
+                <div class="names">담당자 : 정두영 이사 010-3841-1361<br>조혁 이사 010-4249-4026</div>
+            </div>
         </div>
     </div>
 </div>
