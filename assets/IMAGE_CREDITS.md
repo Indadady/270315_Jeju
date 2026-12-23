@@ -2,7 +2,8 @@
 |------|--------|---------|
 | hero.jpg | [Commons: File:Canola Flowers Jeju Island- 제주도 유채꽃.jpg](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_제주도_유채꽃.jpg) | Wiki Loves Earth 2017 |
 | og-thumb.jpg | [Commons: File:Seongsan Ilchulbong from the air.jpg](https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg) | CC BY-SA 2.0 |
-| hotel.jpg | 아모렉스 공식 홈페이지 안내 이미지 | 공식 홈페이지 |
+| hotel.jpg | 아모렉스 공식 홈페이지 전경 (`kakao_img.jpg`) | 공식 홈페이지 |
+| hotel-room.jpg | 아모렉스 공식 홈페이지 신관 객실 (`/image/room/room05_02.jpg`) | 공식 홈페이지 |
 | day1-rainbow.jpg | [Commons: File:Dodubong 03.jpg](https://commons.wikimedia.org/wiki/File:Dodubong_03.jpg) | CC BY-SA |
 | day1-camellia.jpg | [Commons: File:Eco-Pond, Camellia Hill, Jeju](https://commons.wikimedia.org/wiki/File:Eco-Pond,_Camellia_Hill,_Jeju_(생태연못,_제주_카멜리아힐)_-_panoramio.jpg) | CC BY-SA 3.0 |
 | day1-nanta.jpg | [Commons: File:Nanta.jpg](https://commons.wikimedia.org/wiki/File:Nanta.jpg) | CC BY-SA |
