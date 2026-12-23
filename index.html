@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLH9GD9SVR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-JLH9GD9SVR');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="tm-copyright" content="C-2026-059022">
+    <!-- TM-IP-REG:C-2026-059022 | TourMaker Smart Guidebook | Unauthorized reproduction prohibited -->
+    <title>봄 제주 2박 3일 · 투어메이커 스마트 가이드북</title>
+    <meta name="description" content="2027.03.15~03.17 봄 제주 2박 3일 모집 안내 초안">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indadady.github.io/270315_Jeju/">
+    <meta property="og:title" content="제주 2박 3일 가이드북">
+    <meta property="og:description" content="2027.03.15(월)~03.17(수) · 원주 또는 청주 출발 · 봄 제주 2박 3일 안내 초안">
+    <meta property="og:image" content="https://indadady.github.io/270315_Jeju/assets/images/og-thumb.jpg">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1272">
+    <meta property="og:image:alt" content="제주 성산일출봉 항공 전경">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{tm:'#004098','tm-dark':'#002d6b'}}}}</script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root { --tm: #004098; --tm-dark: #002d6b; }
+        body { font-family: 'Noto Sans KR', sans-serif; background: #f8fafc; color: #1e293b; word-break: keep-all; }
+        body.tm-secure-select { -webkit-user-select: none; user-select: none; }
+        body.tm-secure-select input, body.tm-secure-select textarea, body.tm-secure-select [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+        .hero-bg { background: linear-gradient(rgba(15,23,42,.28), rgba(0,64,152,.62)), url('assets/images/hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed; }
+        @media (max-width: 768px) { .hero-bg { background-attachment: scroll; } }
+        #map { height: 440px; width: 100%; border-radius: 1rem; z-index: 10; }
+        @media (min-width: 1024px) { #map { height: 520px; } }
+        .leaflet-maplibre-gl { z-index: 0 !important; }
+        .custom-icon { background: transparent; border: none; }
+        .map-pin-wrap { display: flex; flex-direction: column; align-items: center; }
+        .map-pin-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; border: 2px solid rgba(255,255,255,.95); box-shadow: 0 8px 16px rgba(15,23,42,.18); }
+        .map-pin-label { margin-top: 3px; background: rgba(255,255,255,.96); color: #0f172a; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 8px rgba(15,23,42,.12); }
+        .map-bus { font-size: 22px; line-height: 1; filter: drop-shadow(0 4px 8px rgba(15,23,42,.35)); transform-origin: center center; display: inline-block; }
+        #map-distance { min-width: 7.75rem; max-width: 10.5rem; }
+        .map-zoom-btn { width: 36px; height: 36px; border-radius: 10px; background: #fff; border: 1px solid #cbd5e1; font-weight: 900; color: #004098; box-shadow: 0 4px 10px rgba(15,23,42,.12); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .animate-fade-in-up { animation: fadeInUp .8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        section { scroll-margin-top: 80px; }
+        body.event-day section { scroll-margin-top: 148px; }
+        .schedule-media { display: flex; flex-direction: column; gap: .5rem; margin-top: .35rem; }
+        @media (min-width: 768px) { .schedule-media { flex-direction: row; align-items: flex-start; gap: 1rem; } .schedule-media .schedule-desc { flex: 1; min-width: 0; } }
+        .schedule-thumb { display: block; width: 100%; max-width: 11.5rem; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15,23,42,.08); flex-shrink: 0; }
+        .weather-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+        @media (max-width: 640px) { .weather-grid { grid-template-columns: repeat(5, minmax(4.4rem, 1fr)); overflow-x: auto; } }
+        .esg-stat-label { line-height: 1.25; }
+        @media screen { #print-area { display: none !important; } }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm 10mm; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            html, body { background: #fff !important; color: #1e293b !important; margin: 0 !important; padding: 0 !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+            a[href]:after { content: none !important; }
+            body > *:not(#print-area) { display: none !important; }
+            .print-hidden, .no-print, header, footer, section, nav, #map, #tm-inquiry-modal, #guidebook-lock-modal, #toast, #event-day-bar { display: none !important; }
+            #print-area { display: block !important; width: 100% !important; background: #fff; }
+            .print-page-container { width: 100%; }
+            .print-pack.print-page-2 { page-break-before: always; break-before: page; }
+            .print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #004098; padding-bottom: 8px; margin-bottom: 10px; }
+            .print-header .logo img { height: 28px; }
+            .print-header .doc-info { text-align: right; font-size: 10px; color: #475569; }
+            .print-title-section { text-align: center; margin-bottom: 8px; }
+            .print-title-section h1 { font-size: 18px; font-weight: 800; margin: 0; }
+            .print-overview-slim { display: flex; justify-content: space-between; gap: 8px; background: #f8fafc !important; border: 1px solid #94a3b8; border-radius: 6px; padding: 8px 12px; margin-bottom: 10px; font-size: 11px; }
+            .print-overview-slim .label { font-weight: 800; color: #004098; margin-right: 4px; }
+            .print-table { width: 100%; border-collapse: collapse; font-size: 10.5px; table-layout: fixed; border: 1.5px solid #1e293b; }
+            .print-table th, .print-table td { border: 1px solid #1e293b; padding: 6px 8px; vertical-align: top; word-break: keep-all; }
+            .print-table th { background: #f8fafc !important; text-align: center; font-weight: 800; color: #004098; }
+            .print-table tr { page-break-inside: avoid; }
+            .print-col-date { width: 12%; text-align: center; font-weight: 700; background: #f8fafc !important; vertical-align: middle; }
+            .print-col-desc { width: 72%; }
+            .print-col-meal { width: 16%; vertical-align: middle; }
+            .print-desc-list { list-style: none; margin: 4px 0; padding: 0; }
+            .print-desc-list li { position: relative; padding-left: 12px; margin-bottom: 3px; line-height: 1.45; }
+            .print-desc-list li::before { content: '■'; font-size: 7px; position: absolute; left: 0; top: 3px; color: #004098; }
+            .print-hotel-info { font-size: 10px; font-weight: 700; margin-top: 4px; }
+            .print-meal-simple { display: flex; gap: 4px; font-size: 10px; margin-bottom: 3px; }
+            .print-meal-simple strong { color: #004098; width: 16px; }
+            .print-remarks { font-size: 10px; color: #475569; margin: 8px 0; line-height: 1.5; }
+            .print-contacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 6px 8px; background: #f8fafc !important; border: 1px solid #cbd5e1; font-size: 10px; }
+            .print-contacts .pc-role { font-weight: 800; color: #004098; margin-right: 4px; }
+            .print-pack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+            .print-pack-card { border: 1.5px solid #1e293b; border-radius: 6px; padding: 10px 12px; }
+            .print-pack-card h2 { font-size: 13px; font-weight: 800; color: #004098; margin: 0 0 8px; }
+            .print-check-item { display: flex; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+            .print-check-box { width: 12px; height: 12px; border: 1.5px solid #004098; border-radius: 2px; flex-shrink: 0; margin-top: 3px; }
+            .print-qr-box { display: flex; align-items: center; gap: 16px; padding: 12px 14px; border: 1.5px solid #1e293b; border-radius: 6px; background: #f8fafc !important; }
+            .print-qr-box img { width: 32mm; height: 32mm; border: 1px solid #1e293b; background: #fff; }
+            .print-qr-box strong { color: #004098; display: block; margin-bottom: 4px; }
+            .print-qr-url { color: #475569; font-size: 12px; }
+            .print-checkin-box { border: 1.5px solid #1e293b; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; }
+            .print-checkin-box h2 { font-size: 13px; font-weight: 800; color: #004098; margin: 0 0 6px; }
+            .print-checkin-box p { font-size: 11px; line-height: 1.5; margin: 0 0 3px; }
+        }
+    </style>
+</head>
+<body class="antialiased pb-20 md:pb-0 tm-secure-select">
+<div id="guidebook-lock-modal" class="fixed inset-0 z-[999] hidden items-center justify-center bg-slate-900/90 backdrop-blur-md px-4 no-print" role="dialog" aria-modal="true" aria-labelledby="guidebook-lock-title">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-6 md:p-8 shadow-2xl text-center border border-slate-100">
+        <div class="w-16 h-16 bg-blue-50 text-[#004098] rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fa-solid fa-lock"></i></div>
+        <h3 id="guidebook-lock-title" class="text-xl font-bold text-slate-800 mb-1">보안 접속 인증</h3>
+        <p class="text-xs text-slate-500 mb-6 leading-relaxed">본 가이드북은 저작권 및 일정 보호를 위해<br>출발 2주 전까지 비밀번호 인증이 필요합니다.<br>
+            <span class="text-xs font-bold text-[#004098] mt-1 block">💡 힌트: 출발일 MM월DD일 → MMDD (예: 01월01일 → 0101)</span></p>
+        <div class="space-y-3">
+            <input type="password" id="lock-password-input" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비밀번호 4자리 입력" class="w-full text-center tracking-widest text-lg font-bold border-2 border-slate-200 focus:border-[#004098] rounded-2xl px-4 py-3 outline-none" aria-label="비밀번호 4자리">
+            <button type="button" onclick="verifyGuidebookPassword()" class="w-full bg-[#004098] hover:bg-[#002d6b] text-white font-bold py-3.5 rounded-2xl text-sm">가이드북 입장하기</button>
+        </div>
+        <p id="lock-error-msg" class="text-xs text-rose-600 font-bold mt-3 hidden">비밀번호가 일치하지 않습니다.</p>
+        <div class="mt-6 pt-4 border-t border-slate-100 text-[10px] text-slate-400">[System Powered by TOURMAKER] 지적재산권 보호 구역</div>
+    </div>
+</div>
+
+<div class="print:hidden">
+    <header class="bg-white/95 backdrop-blur-md shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="https://tourmaker.kr" target="_blank" rel="noopener"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker" class="h-8"></a>
+                <span id="d-day-badge" class="hidden bg-tm text-white text-[10px] px-2 py-0.5 rounded-full font-bold"></span>
+            </div>
+            <div class="flex-1 overflow-x-auto no-scrollbar ml-4">
+                <div class="flex items-center space-x-1 md:space-x-3 whitespace-nowrap pr-4 text-sm">
+                    <a href="#home" class="px-3 py-2 font-bold text-slate-600 hover:text-tm">홈</a>
+                    <a href="#highlights" class="px-3 py-2 font-bold text-tm">포인트</a>
+                    <a href="#flight" class="px-3 py-2 text-slate-600 hover:text-tm">항공</a>
+                    <a href="#seat-checkin" class="px-3 py-2 text-slate-600 hover:text-tm">좌석·체크인</a>
+                    <a href="#map-section" class="px-3 py-2 text-slate-600 hover:text-tm">동선</a>
+                    <a href="#schedule" class="px-3 py-2 text-slate-600 hover:text-tm">세부일정</a>
+                    <a href="#hotel" class="px-3 py-2 text-slate-600 hover:text-tm">숙소</a>
+                    <a href="#check" class="px-3 py-2 text-slate-600 hover:text-tm">준비물</a>
+                    <a href="#contact" class="px-3 py-2 font-bold text-red-600">연락망</a>
+                </div>
+            </div>
+            <button type="button" onclick="shareLink()" class="p-2 text-slate-500 hover:text-tm"><i class="fa-solid fa-share-nodes text-xl"></i></button>
+        </nav>
+    </header>
+
+    <div id="event-day-bar" class="hidden sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-blue-100 shadow-sm">
+        <div class="container mx-auto px-4 py-2.5">
+            <div class="grid grid-cols-2 gap-2 max-w-lg mx-auto">
+                <button type="button" onclick="goToTodaySchedule()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-tm bg-tm text-white font-bold text-sm"><i class="fa-solid fa-calendar-day"></i> 오늘의 일정</button>
+                <button type="button" onclick="goToTodayRoute()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-2 border-slate-300 bg-white text-slate-700 font-bold text-sm"><i class="fa-solid fa-route"></i> 당일 동선</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="hero-bg min-h-[68vh] flex items-center justify-center text-center px-4">
+        <div class="animate-fade-in-up text-white w-full max-w-5xl">
+            <span class="bg-white/20 backdrop-blur-md px-6 py-2.5 rounded-full text-sm font-bold mb-6 inline-block border border-white/30">모집 안내 초안 · 봄 제주 · 2박 3일</span>
+            <h1 class="text-4xl md:text-6xl font-bold mb-5 drop-shadow-2xl font-[Nanum_Myeongjo] leading-tight">유채꽃 피는 봄,<br><span class="text-yellow-200">제주 2박 3일</span></h1>
+            <p id="hero-date" class="text-base md:text-lg text-slate-100 font-medium bg-black/40 inline-block px-6 py-2.5 rounded-2xl mt-2">2027.03.15(월) ~ 03.17(수) · 원주 또는 청주 출발</p>
+            <p id="hero-desc" class="text-sm text-slate-200 mt-3">함께하실 분을 모집하며 진행하려는 안내입니다. 무지개해안도로·카멜리아힐·우도·아쿠아플라넷·에코랜드를 잇는 일정 초안입니다.</p>
+        </div>
+    </section>
+
+    <section id="highlights" class="py-14 bg-white -mt-8 rounded-t-3xl relative z-20 shadow-[0_-10px_30px_rgba(0,0,0,.08)]">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-10">
+                <span class="text-tm font-black tracking-widest text-xs uppercase">HIGHLIGHTS</span>
+                <h2 class="text-3xl font-bold text-slate-800 mt-2">이번 여정의 핵심 포인트</h2>
+                <p class="text-sm text-slate-500 mt-2">이미 모인 단체 안내가 아니라, 참가자를 모집하며 준비하는 일정 초안입니다.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-blue-50/50 p-7 rounded-3xl border border-blue-100">
+                    <h3 class="text-xl font-bold mb-3">원주 또는 청주 출발</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">항공은 원주공항 또는 청주공항 가운데 하나로 진행합니다. 공항·편명·시각은 모집 상황에 맞춰 안내합니다.</p>
+                </div>
+                <div class="bg-blue-50/50 p-7 rounded-3xl border border-blue-100">
+                    <h3 class="text-xl font-bold mb-3">우도와 서귀포 정원</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">카멜리아힐 동백 정원과 난타 공연, 섬 속의 섬 우도와 아쿠아플라넷으로 봄 제주를 둘러봅니다.</p>
+                </div>
+                <div class="bg-blue-50/50 p-7 rounded-3xl border border-blue-100">
+                    <h3 class="text-xl font-bold mb-3">제주 별미와 에코랜드</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">갈치조림·고등어구이, 회정식, 흑돼지구이, 흑돼지고사리주물럭을 일정 식사로 담고, 마지막 날 에코랜드 숲 열차를 탑니다.</p>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                    <h4 class="font-bold text-tm mb-2">일정에 담은 내용</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">왕복 항공(공항 배정 후 안내), 아모렉스 2인1실 2박, 대형버스, 일정표의 중식·석식, 일정에 적힌 관광.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                    <h4 class="font-bold text-rose-700 mb-2">안내 초안 · 참고</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed">쇼핑 장소, 흑옥 방문지, 항공 편명, 현지 가이드는 추후 안내합니다. 개인 경비와 일정 밖 식사는 각자 준비합니다. 참가 문의는 정두영 이사에게 해 주세요.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="flight" class="py-14 bg-slate-50 border-t border-slate-200">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-8">
+                <span class="text-tm font-black tracking-widest text-xs uppercase">FLIGHT INFO</span>
+                <h2 class="text-3xl font-bold text-slate-800 mt-2">항공 안내 초안</h2>
+                <p class="text-sm text-slate-500 mt-2">원주공항 또는 청주공항 출발 · 편명과 시각은 배정 후 안내</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-7 rounded-3xl border shadow-sm">
+                    <p class="text-xs text-slate-400 font-bold">선택 1 · 원주공항</p>
+                    <h3 class="font-bold text-xl mb-4">원주 ↔ 제주</h3>
+                    <ul class="text-sm text-slate-600 space-y-2 bg-slate-50 p-5 rounded-2xl">
+                        <li class="flex justify-between gap-3"><span class="font-bold">운항</span><span class="font-bold text-tm text-right">진에어 제주 노선</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">공항</span><span class="text-right">원주공항(WJU)<br>강원 횡성</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">현재 운항</span><span class="text-right">하루 오전·오후 각 1회</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">가는 편 참고</span><span class="text-right">3/15 오전 10:55 출발<br>제주 12:10 도착 예정</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">오는 편 참고</span><span class="text-right">3/17 제주 14:20 출발<br>원주 15:35 도착 예정</span></li>
+                    </ul>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">위 시각은 2026년 동계 운항 참고이며, 2027년 3월 단체 배정 전이면 바뀔 수 있습니다. 현재 오후 귀국편 기준으로는 3일차 오후 일정이 항공 시각에 맞춰 조정될 수 있습니다.</p>
+                </div>
+                <div class="bg-white p-7 rounded-3xl border shadow-sm">
+                    <p class="text-xs text-slate-400 font-bold">선택 2 · 청주공항</p>
+                    <h3 class="font-bold text-xl mb-4">청주 ↔ 제주</h3>
+                    <ul class="text-sm text-slate-600 space-y-2 bg-slate-50 p-5 rounded-2xl">
+                        <li class="flex justify-between gap-3"><span class="font-bold">운항</span><span class="font-bold text-tm text-right">복수 항공사 운항</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">공항</span><span class="text-right">청주국제공항(CJJ)</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">항공사</span><span class="text-right">배정 후 안내</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">가는 편</span><span class="text-right">3/15 · 편명·시각 미정</span></li>
+                        <li class="flex justify-between gap-3"><span class="font-bold">오는 편</span><span class="text-right">3/17 · 편명·시각 미정</span></li>
+                    </ul>
+                    <p class="text-xs text-slate-500 mt-3 leading-relaxed">청주는 제주행 편이 여러 시간대에 있어, 배정된 항공편에 맞춰 첫날·마지막 날 동선을 맞춥니다.</p>
+                </div>
+            </div>
+            <div class="mt-6 bg-white rounded-3xl border p-6">
+                <h3 class="font-bold text-slate-800 mb-2">국내선 신분증</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">주민등록증, 운전면허증, 여권 가운데 하나를 원본으로 지참해 주세요. 사본이나 사진만으로는 탑승이 어려울 수 있습니다. 제주 도착 후 기사님과 미팅하고, 출발 공항은 원주 또는 청주 가운데 배정된 곳으로 안내합니다.</p>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">항공 시각과 운항 여부는 항공사·공항 사정으로 바뀔 수 있습니다. 이 페이지의 참고 시각은 단체 항공권이 아닙니다.</p>
+        </div>
+    </section>
+
+    <section id="seat-checkin" class="py-14 bg-white border-t border-slate-200">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">사전좌석 · 온라인 체크인</h2>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">항공권 발권(E-티켓 발행) 완료 후 준비합니다. 이번 안내는 일반 성인 모집 일정입니다. 온라인 체크인이 열리면 남은 무료 좌석을 고를 수 있고, 공항 카운터에서 일행 신분증을 함께 보여 주시면 이웃 좌석을 요청할 수 있습니다. 단체 발권은 온라인 체크인이 제한될 수 있으니, 되지 않으면 공항에서 함께 수속하시면 됩니다.</p>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-100 p-4">
+                        <p class="font-bold">원주 출발 · 진에어 국내선</p>
+                        <p class="text-slate-500 mt-1">원주공항 1층 진에어 카운터 · 국내선</p>
+                        <p><span class="inline-block mt-2 rounded-full bg-blue-50 text-tm text-xs font-bold px-2 py-1">가는 편 출발 24시간 전 ~ 30분 전</span></p>
+                        <p class="text-slate-500 mt-2">오는 편도 제주공항에서 같은 국내선 기준으로 안내합니다. 부칠 짐이 없으면 모바일 탑승권으로 출발장에 들어갈 수 있습니다.</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-2xl border border-slate-100 p-4">
+                        <p class="font-bold">청주 출발 · 항공사 배정 후</p>
+                        <p class="text-slate-500 mt-1">청주국제공항 · 배정 항공사 카운터</p>
+                        <p><span class="inline-block mt-2 rounded-full bg-blue-50 text-tm text-xs font-bold px-2 py-1">항공사 확정 후 체크인 시각 안내</span></p>
+                        <p class="text-slate-500 mt-2">국내선은 보통 출발 24시간 전부터 온라인 체크인이 열립니다. 항공사가 정해지면 가는 편·오는 편 기준을 이 칸에 맞춰 다시 안내합니다.</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 mt-4">원주 진에어 국내선 온라인 체크인은 출발 24시간 전부터 30분 전까지입니다. 가는 편 참고 시각이 10:55이면 3/14 10:55부터 3/15 10:25까지입니다. 실제 편명이 정해지면 그 출발 시각으로 다시 계산합니다.</p>
+                <a class="inline-flex mt-4 items-center gap-2 bg-slate-800 text-white px-4 py-2 rounded-xl text-sm font-bold" href="https://www.jinair.com/ready/checkin/webMobile" target="_blank" rel="noopener">진에어 웹·모바일 체크인</a>
+                <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-5">
+                    <h3 class="font-bold text-slate-800 mb-2">보조배터리 · 전자담배</h3>
+                    <ul class="text-sm text-slate-600 space-y-1.5 list-disc pl-5">
+                        <li>기내 사용과 충전은 금지입니다. 위탁 수하물에는 절대 넣지 않습니다.</li>
+                        <li>기내 선반에 두지 않습니다. 직접 들거나 앞좌석 주머니에 둡니다.</li>
+                        <li>단락 방지로 절연테이프를 붙이거나 투명 비닐백에 하나씩 넣습니다. 전자담배는 전원을 끕니다.</li>
+                        <li>1인당 최대 2개, 160Wh 초과는 운송할 수 없습니다. 100Wh 초과 160Wh 이하는 체크인 카운터 승인이 필요합니다. 파손·리콜 제품은 반입할 수 없습니다.</li>
+                    </ul>
+                </div>
+                <p class="text-xs text-slate-500 mt-4">항공사 정책과 당일 공항 사정에 따라 달라질 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="map-section" class="py-14 bg-slate-50 border-t border-slate-200">
+        <div class="container mx-auto px-4 max-w-6xl">
+            <div class="text-center mb-8">
+                <span class="text-tm font-black tracking-widest text-xs uppercase">ROUTE MAP</span>
+                <h2 class="text-3xl font-bold text-slate-800 mt-2">한눈에 보는 동선 지도</h2>
+                <p class="text-slate-500 mt-2 text-sm">실제 도로를 따라 이동 순서가 그려집니다. 우도 배편은 점선입니다.</p>
+                <p id="map-hint" class="text-slate-400 mt-1 text-xs">전체 여정 — 제주공항에서 섬 안 관광지를 지나 다시 공항으로 돌아옵니다. 출발 공항은 원주 또는 청주입니다.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mb-6">
+                <button type="button" onclick="filterMap('all')" id="btn-map-all" class="map-btn px-4 py-2 rounded-full text-sm font-bold bg-slate-800 text-white shadow-sm">전체 여정</button>
+                <button type="button" onclick="filterMap('day1')" id="btn-map-day1" class="map-btn px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-300 text-slate-600 shadow-sm">1일차</button>
+                <button type="button" onclick="filterMap('day2')" id="btn-map-day2" class="map-btn px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-300 text-slate-600 shadow-sm">2일차</button>
+                <button type="button" onclick="filterMap('day3')" id="btn-map-day3" class="map-btn px-4 py-2 rounded-full text-sm font-bold bg-white border border-slate-300 text-slate-600 shadow-sm">3일차</button>
+            </div>
+            <div class="max-w-5xl mx-auto border border-slate-200 rounded-2xl p-1 shadow-lg bg-white relative z-0">
+                <div id="map"></div>
+                <div id="map-distance" class="hidden absolute top-4 right-4 z-[400] bg-white/90 backdrop-blur px-3 py-2 rounded-xl shadow pointer-events-none text-right">
+                    <p class="text-[10px] font-bold text-slate-400 tracking-wide">대략 이동</p>
+                    <p id="map-distance-leg" class="font-bold text-xs text-slate-800 leading-snug mt-0.5"></p>
+                    <p id="map-distance-time" class="font-black text-sm text-tm mt-0.5"></p>
+                    <p id="map-distance-km" class="text-[10px] font-bold text-slate-500 mt-0.5"></p>
+                </div>
+                <div class="absolute bottom-4 left-4 z-[400] flex flex-col gap-1">
+                    <button type="button" class="map-zoom-btn" onclick="mapZoom(1)" aria-label="지도 확대">+</button>
+                    <button type="button" class="map-zoom-btn" onclick="mapZoom(-1)" aria-label="지도 축소">−</button>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-3 text-center">흑옥과 쇼핑 장소는 확인되는 대로 동선에 반영합니다. 항공 구간은 배정 공항에 따라 달라집니다.</p>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-16 bg-white border-t border-slate-100">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+                    <div class="text-center sm:text-left">
+                        <h2 class="text-2xl md:text-3xl font-bold">세부 일정</h2>
+                        <p class="text-slate-500 text-sm mt-2">탭을 눌러 날짜별 안내 초안을 확인하세요. 시각은 항공 배정 후 맞춥니다.</p>
+                    </div>
+                    <div class="text-center sm:text-right shrink-0">
+                        <button type="button" onclick="handlePrint()" class="inline-flex items-center justify-center gap-1.5 bg-slate-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold shadow-md hover:bg-slate-700"><i class="fa-solid fa-print"></i> 일정표 인쇄하기</button>
+                        <p class="md:hidden mt-2 text-xs text-slate-500 leading-relaxed max-w-[16rem] mx-auto sm:ml-auto sm:mr-0">모바일(카카오톡 등)에서는<br>인쇄가 어려울 수 있어요.<br>다른 브라우저나 PC에서 열어 주세요.</p>
+                    </div>
+                </div>
+                <div class="text-center mb-8">
+                    <p class="text-xs text-red-500 font-bold bg-red-50 inline-block px-3 py-1 rounded-full">상기 상세 일정은 항공 및 현지 사정에 의해 변동될 수 있습니다.</p>
+                </div>
+                <div class="flex overflow-x-auto no-scrollbar gap-2 mb-8 justify-start md:justify-center px-2">
+                    <button class="tab-btn shrink-0 px-5 py-3 rounded-2xl border-2 border-tm bg-tm text-white font-bold text-sm" onclick="openTab(event, 'day1')">1일차 (3/15 월)</button>
+                    <button class="tab-btn shrink-0 px-5 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm" onclick="openTab(event, 'day2')">2일차 (3/16 화)</button>
+                    <button class="tab-btn shrink-0 px-5 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-500 font-bold text-sm" onclick="openTab(event, 'day3')">3일차 (3/17 수)</button>
+                </div>
+
+                <div id="day1" class="tab-content bg-white rounded-3xl shadow-xl border border-slate-100 p-6 md:p-8">
+                    <h3 class="font-bold text-2xl text-slate-800 mb-1">해안도로, 동백 정원, 난타</h3>
+                    <p class="text-sm text-tm font-medium mb-6">원주 또는 청주 → 제주공항 → 무지개해안도로 → 카멜리아힐 → 난타공연 → 아모렉스</p>
+                    <div class="space-y-5">
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">출발 공항 집결 · 탑승 수속</h4>
+                            <p class="text-sm text-slate-600 mt-1">원주공항 또는 청주공항 가운데 배정된 곳에서 신분증 원본으로 수속합니다. 집결 시각은 항공편이 정해진 뒤 안내합니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-sky-400"></div>
+                            <h4 class="font-bold">제주공항 도착 · 기사님 미팅</h4>
+                            <p class="text-sm text-slate-600 mt-1">도착 후 대형버스로 이동합니다. 현지 가이드는 미정입니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">무지개해안도로</h4>
+                                    <p class="text-sm text-slate-600 mt-1">제주시 도두동 해안도로입니다. 방호벽이 무지개색으로 칠해져 있고, 공항과 숙소에서 가깝습니다. 사진은 바로 옆 도두봉에서 바라본 제주시 방향입니다.</p>
+                                </div>
+                                <img src="assets/images/day1-rainbow.jpg" alt="도두봉에서 바라본 제주시와 해안" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-400"></div>
+                            <h4 class="font-bold">중식 · 갈치조림&amp;고등어구이</h4>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">카멜리아힐</h4>
+                                    <p class="text-sm text-slate-600 mt-1">서귀포시 안덕면의 동백 수목원입니다. 3월에는 동백과 정원 산책을 함께 볼 수 있습니다. 편한 신발을 권합니다.</p>
+                                </div>
+                                <img src="assets/images/day1-camellia.jpg" alt="카멜리아힐 생태연못" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-violet-500"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">난타공연</h4>
+                                    <p class="text-sm text-slate-600 mt-1">제주 난타 전용관 관람을 일정에 넣었습니다. 공연 회차는 항공 도착 시각에 맞춰 안내합니다. 제주시 선돌목동길 56-26 · 064-723-8878</p>
+                                </div>
+                                <img src="assets/images/day1-nanta.jpg" alt="난타 공연장 무대" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-400"></div>
+                            <h4 class="font-bold">석식 · 회정식</h4>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">아모렉스 체크인</h4>
+                            <p class="text-sm text-slate-600 mt-1">제주시 서해안로 216 · 2인1실 · 064-711-0125</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="day2" class="tab-content hidden bg-white rounded-3xl shadow-xl border border-slate-100 p-6 md:p-8">
+                    <h3 class="font-bold text-2xl text-slate-800 mb-1">우도와 아쿠아플라넷</h3>
+                    <p class="text-sm text-tm font-medium mb-6">아모렉스 → 우도 → 아쿠아플라넷 → 흑옥 → 숙소</p>
+                    <div class="space-y-5">
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">숙소에서 관광 출발</h4>
+                            <p class="text-sm text-slate-600 mt-1">조식은 숙박 조건 확인 후 안내합니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-sky-500"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">우도</h4>
+                                    <p class="text-sm text-slate-600 mt-1">성산포항에서 배편으로 들어갑니다. 섬 안에서는 해안 풍경을 둘러봅니다. 기상과 배편 운항이 맞지 않으면 일정이 바뀔 수 있습니다. 멀미약을 챙겨 주세요.</p>
+                                </div>
+                                <img src="assets/images/day2-udo.jpg" alt="우도 해안과 항구" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-400"></div>
+                            <h4 class="font-bold">중식 · 한정식</h4>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-500"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">아쿠아플라넷</h4>
+                                    <p class="text-sm text-slate-600 mt-1">서귀포시 성산읍 섭지코지로 95. 실내 수족관과 공연 프로그램을 관람합니다. 운영 시간은 현장 안내를 따릅니다.</p>
+                                </div>
+                                <img src="assets/images/day2-aqua.jpg" alt="아쿠아플라넷 제주 입구" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-slate-400"></div>
+                            <h4 class="font-bold">흑옥</h4>
+                            <p class="text-sm text-slate-600 mt-1">일정표에 적힌 방문입니다. 정확한 장소와 관람 내용은 현지 수배가 확인되는 대로 안내합니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-400"></div>
+                            <h4 class="font-bold">석식 · 흑돼지구이 1.5인분</h4>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">아모렉스 복귀</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="day3" class="tab-content hidden bg-white rounded-3xl shadow-xl border border-slate-100 p-6 md:p-8">
+                    <h3 class="font-bold text-2xl text-slate-800 mb-1">성읍, 에코랜드, 그리고 귀가</h3>
+                    <p class="text-sm text-tm font-medium mb-6">쇼핑 → 선녀와나무꾼 → 성읍 → 에코랜드 → 제주공항 → 원주 또는 청주</p>
+                    <div class="space-y-5">
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">체크아웃 후 출발</h4>
+                            <p class="text-sm text-slate-600 mt-1">귀국 항공 시각에 맞춰 오전 순서를 조정할 수 있습니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-fuchsia-500"></div>
+                            <h4 class="font-bold">쇼핑</h4>
+                            <p class="text-sm text-slate-600 mt-1">제주 특산물을 둘러보는 일정입니다. 방문 장소는 추후 안내합니다.</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-emerald-500"></div>
+                            <h4 class="font-bold">선녀와나무꾼</h4>
+                            <p class="text-sm text-slate-600 mt-1">제주시 조천읍 선교로 267의 실내 테마 공간입니다. 옛이야기 전시와 사진을 남기기 좋은 공간으로 구성되어 있습니다. 문의 064-784-9001</p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-600"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">성읍민속마을</h4>
+                                    <p class="text-sm text-slate-600 mt-1">서귀포시 표선면 성읍리의 민속마을입니다. 초가와 돌담길을 천천히 걷습니다.</p>
+                                </div>
+                                <img src="assets/images/day3-seongeup.jpg" alt="성읍민속마을 초가와 돌담" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-amber-400"></div>
+                            <h4 class="font-bold">중식 · 흑돼지고사리 주물럭</h4>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-blue-100">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-green-600"></div>
+                            <div class="schedule-media">
+                                <div class="schedule-desc">
+                                    <h4 class="font-bold">에코랜드</h4>
+                                    <p class="text-sm text-slate-600 mt-1">조천읍 곶자왈 숲을 지나는 관광 궤도열차입니다. 제주시 조천읍 번영로 1278-169.</p>
+                                </div>
+                                <img src="assets/images/day3-ecoland.jpg" alt="에코랜드 숲 열차" class="schedule-thumb">
+                            </div>
+                        </div>
+                        <div class="relative pl-8">
+                            <div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-tm"></div>
+                            <h4 class="font-bold">제주공항 이동 · 귀가</h4>
+                            <p class="text-sm text-slate-600 mt-1">배정된 항공편으로 원주공항 또는 청주공항에 도착합니다. 원주 현재 참고 귀국편은 오후 이른 시각이라, 원주로 정해지면 3일차 오후 순서가 줄어들 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hotel" class="py-16 bg-slate-50 border-t border-slate-200">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="text-center mb-8">
+                <span class="text-tm font-black tracking-widest text-xs uppercase">STAY</span>
+                <h2 class="text-3xl font-bold text-slate-800 mt-2">전일정 2박 숙박</h2>
+                <p class="text-sm text-slate-500 mt-2">아모렉스 · 2인1실 · 안내 초안</p>
+            </div>
+            <div class="bg-white rounded-3xl border overflow-hidden shadow-sm">
+                <img src="assets/images/hotel.jpg" alt="아모렉스 리조트 외관" class="w-full h-72 object-cover">
+                <div class="p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-slate-800">아모렉스 리조트</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">제주특별자치도 제주시 서해안로 216 · 064-711-0125<br>공항과 무지개해안도로에서 가깝습니다. 2인1실 기준 2박이며, 현장 사정에 따라 동급 숙소로 안내될 수 있습니다.</p>
+                    <a class="inline-flex mt-4 items-center gap-2 bg-tm text-white px-4 py-2 rounded-xl text-sm font-bold" href="https://map.kakao.com/link/map/아모렉스리조트,33.5074861,126.4703088" target="_blank" rel="noopener">카카오맵에서 위치 보기</a>
+                    <p class="text-xs text-slate-500 mt-3">사진은 아모렉스 공식 안내 이미지입니다. 숙소 배정과 체크인 시각은 현지 사정에 따라 달라질 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="smart-info" class="py-14 bg-white border-t">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-2xl font-bold text-center mb-6">제주 날씨와 옷차림</h2>
+            <div id="weather-now" class="hidden mb-3 bg-white rounded-2xl border px-4 py-3 text-sm text-slate-600"></div>
+            <div id="weather-container" class="weather-grid"><p class="text-sm text-slate-500 col-span-5 text-center">날씨 정보를 불러오는 중입니다...</p></div>
+            <div id="weather-clothing" class="mt-4 bg-amber-50 border border-amber-100 rounded-2xl px-4 py-3">
+                <p class="text-xs font-bold text-amber-800 mb-1">옷차림 안내</p>
+                <p id="weather-clothing-now" class="text-sm text-slate-700 leading-relaxed">3월 제주는 바람이 있고 아침저녁으로 쌀쌀합니다. 낮에는 가벼운 겉옷, 저녁에는 바람막이를 준비하세요.</p>
+                <ul id="weather-clothing-list" class="mt-3 space-y-1.5 text-sm text-slate-600 leading-relaxed"></ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="check" class="py-14 bg-slate-50 border-t">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-2xl font-bold text-center mb-2">준비물 체크리스트</h2>
+            <p class="text-sm text-slate-500 text-center mb-6">빠진 물건이 없는지 스마트폰으로 체크해 보세요.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-3xl border">
+                    <div class="flex justify-between mb-4"><h3 class="font-bold">필수 준비물</h3><button type="button" onclick="resetChecklist()" class="text-xs underline text-slate-400">초기화</button></div>
+                    <div id="checklist-container" class="space-y-2"></div>
+                </div>
+                <div class="bg-yellow-50 p-6 rounded-3xl border border-yellow-200">
+                    <h3 class="font-bold mb-3">자유 메모장</h3>
+                    <textarea id="travel-memo" class="w-full min-h-[240px] bg-white p-4 rounded-2xl border" placeholder="항공 안내, 방 번호, 사고 싶은 특산물을 적어 두세요."></textarea>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-14 bg-white border-t">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl font-bold text-center mb-6">참가 문의 · 비상 연락</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-tm text-white p-7 rounded-3xl">
+                    <p class="font-bold text-lg mb-4">투어메이커 담당</p>
+                    <p>정두영 이사</p>
+                    <a href="tel:01038411361" class="font-bold text-blue-200">010-3841-1361</a>
+                    <p class="mt-4">현지 가이드 · 미정</p>
+                    <p class="text-sm text-blue-200">가이드 미정</p>
+                    <p class="mt-4 text-sm text-blue-100">모집·일정 문의는 정두영 이사에게 연락해 주세요.</p>
+                </div>
+                <div class="bg-slate-50 p-7 rounded-3xl border">
+                    <p class="font-bold text-rose-800 mb-2">국내 긴급</p>
+                    <p class="text-sm font-bold">응급 119 · 경찰 112</p>
+                    <p class="text-sm font-bold mt-3">숙소 아모렉스 064-711-0125</p>
+                    <p class="text-sm font-bold mt-3">제주관광정보 064-740-6000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="esg" class="py-12 bg-slate-50 border-t">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <div class="bg-green-50/70 p-6 rounded-2xl border border-green-100">
+                <h3 class="font-bold text-green-900 mb-4">ESG 실천 대시보드</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="bg-white p-3 rounded-xl border"><p class="esg-stat-label text-[11px] text-slate-500 font-bold">종이 절감</p><p class="font-black text-green-700">디지털</p></div>
+                    <div class="bg-white p-3 rounded-xl border"><p class="esg-stat-label text-[11px] text-slate-500 font-bold">탄소 감소</p><p class="font-black">절감</p></div>
+                    <div class="bg-white p-3 rounded-xl border"><p class="esg-stat-label text-[11px] text-slate-500 font-bold">물 절약</p><p class="font-black text-blue-700">대체</p></div>
+                    <div class="bg-white p-3 rounded-xl border"><p class="esg-stat-label text-[11px] text-slate-500 font-bold">📊 실시간 가이드북 열람</p><p class="font-black text-green-800"><span class="tm-view-count-val">—</span>회</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-50 py-12 border-t no-print">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+            <div class="w-full mb-8 bg-white border border-blue-100 rounded-2xl p-5 shadow-sm">
+                <p class="text-sm font-bold text-slate-800">우리 모임·학교·기관도 스마트 가이드북으로 여행 준비하기</p>
+                <button type="button" onclick="openTmInquiryModal()" class="mt-4 inline-flex items-center justify-center bg-[#004098] text-white px-5 py-3 rounded-xl text-sm font-bold">투어메이커 맞춤 견적 · 상담 문의</button>
+            </div>
+            <div class="w-full mb-5 px-4 py-3 rounded-xl bg-slate-200/70 border border-slate-300 text-[11px] text-slate-600 leading-relaxed text-left">
+                <p class="font-bold text-slate-800 mb-0.5">지적재산권 보호 및 외부 유출 금지 안내</p>
+                본 스마트 가이드북은 <strong>(주)투어메이커의 고유 지적재산</strong>입니다.
+                <strong class="tm-client-name">봄 제주 2박 3일</strong> 전용 제안서·스마트 가이드북이며, 외부 유출 시 <strong>접속 IP 및 열람 횟수(현재 <span class="tm-view-count-val font-extrabold text-red-600">—</span>회)가 자동 기록</strong>됩니다.
+            </div>
+            <p class="text-xs text-slate-500">[System Powered by TOURMAKER]</p>
+            <p class="text-[11px] text-slate-700 font-medium mt-3 leading-relaxed">© 2026 이재명 · 투어메이커 스마트 가이드북 플랫폼<br><span class="font-bold text-[#004098]">한국저작권위원회 저작권 등록번호 C-2026-059022</span> (등록일 2026.11.12)</p>
+        </div>
+    </footer>
+</div>
+
+<div id="tm-inquiry-modal" class="fixed inset-0 z-[120] hidden items-end sm:items-center justify-center bg-black/70 px-0 sm:px-4 no-print" onclick="closeTmInquiryModal()">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <div class="bg-[#004098] p-5 text-white flex justify-between"><h3 class="font-bold">투어메이커 맞춤 견적 · 상담 문의</h3><button type="button" onclick="closeTmInquiryModal()"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="p-5 space-y-3 bg-slate-50">
+            <a href="https://pf.kakao.com/_fxjxiQn/chat" target="_blank" rel="noopener" class="block p-4 rounded-2xl bg-[#FEE500] font-extrabold text-sm">💬 카카오톡 비즈니스 1:1 상담 · 조혁 이사 전담</a>
+            <a id="tm-sms-inquiry-link" href="sms:010-4249-4026" class="block p-4 rounded-2xl bg-white border font-extrabold text-sm">📝 10초 문자(SMS) 간편 견적 문의 · 010-4249-4026</a>
+            <div class="rounded-2xl bg-white border px-4 py-3 text-sm">
+                <p class="font-bold mb-1">📞 직통 전화 상담</p>
+                <p>조혁 이사 010-4249-4026 · 현장/카톡/견적</p>
+                <p>이재명 대표 010-9443-7881 · 총괄/기획</p>
+                <p>사무실 033-562-2551</p>
+            </div>
+            <a href="https://tourmaker.kr/?utm_source=smart_guidebook&utm_medium=inquiry_modal&utm_campaign=270315_Jeju" target="_blank" rel="noopener" class="block p-4 rounded-2xl bg-white border font-extrabold text-sm">🌐 공식 홈페이지 &amp; 포트폴리오</a>
+        </div>
+    </div>
+</div>
+
+<div id="print-area">
+    <div class="print-page-container">
+        <div class="print-header">
+            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker"></div>
+            <div class="doc-info">문서번호: TM-270315-JEJU · 1/2</div>
+        </div>
+        <div class="print-title-section"><h1>봄 제주 2박 3일 일정표</h1></div>
+        <p class="print-remarks" style="text-align:center">※ 본 일정표는 모집 안내 초안이며, 항공·현지 기상 및 교통 상황에 따라 유연하게 진행됩니다.</p>
+        <div class="print-overview-slim">
+            <div><span class="label">구분</span>모집 안내</div>
+            <div><span class="label">일정</span>2027.03.15(월)~03.17(수)</div>
+            <div><span class="label">항공</span>원주 또는 청주 ↔ 제주</div>
+            <div><span class="label">숙소</span>아모렉스 · 2인1실</div>
+        </div>
+        <table class="print-table">
+            <thead><tr><th class="print-col-date">일자</th><th class="print-col-desc">상세 일정</th><th class="print-col-meal">식사</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td class="print-col-date">1일차<br>3/15(월)</td>
+                    <td>
+                        <ul class="print-desc-list">
+                            <li>원주공항 또는 청주공항 집결 · 신분증 원본</li>
+                            <li>제주공항 도착 후 기사님 미팅</li>
+                            <li>무지개해안도로</li>
+                            <li>중식 후 카멜리아힐</li>
+                            <li>난타공연</li>
+                            <li>석식 후 아모렉스 체크인</li>
+                        </ul>
+                        <div class="print-hotel-info">숙소 : 아모렉스 (2인1실)</div>
+                    </td>
+                    <td>
+                        <div class="print-meal-simple"><strong>중</strong>갈치조림&amp;고등어구이</div>
+                        <div class="print-meal-simple"><strong>석</strong>회정식</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="print-col-date">2일차<br>3/16(화)</td>
+                    <td>
+                        <ul class="print-desc-list">
+                            <li>숙소 출발</li>
+                            <li>우도 (기상·배편에 따라 변동 가능)</li>
+                            <li>중식 후 아쿠아플라넷</li>
+                            <li>흑옥 (장소 확인 후 안내)</li>
+                            <li>석식 후 숙소</li>
+                        </ul>
+                        <div class="print-hotel-info">숙소 : 아모렉스 (2인1실)</div>
+                    </td>
+                    <td>
+                        <div class="print-meal-simple"><strong>조</strong>숙소 안내</div>
+                        <div class="print-meal-simple"><strong>중</strong>한정식</div>
+                        <div class="print-meal-simple"><strong>석</strong>흑돼지구이 1.5인분</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="print-col-date">3일차<br>3/17(수)</td>
+                    <td>
+                        <ul class="print-desc-list">
+                            <li>체크아웃 후 쇼핑 (장소 추후 안내)</li>
+                            <li>선녀와나무꾼</li>
+                            <li>성읍민속마을</li>
+                            <li>중식 후 에코랜드</li>
+                            <li>제주공항 이동 · 원주 또는 청주 도착</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <div class="print-meal-simple"><strong>조</strong>숙소 안내</div>
+                        <div class="print-meal-simple"><strong>중</strong>흑돼지고사리 주물럭</div>
+                        <div class="print-meal-simple"><strong>석</strong>-</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="print-remarks">항공 편명·시각, 쇼핑 장소, 흑옥 방문지는 모집 진행에 맞춰 안내합니다. 원주 현재 귀국 참고 시각이 이르면 3일차 오후 순서가 조정될 수 있습니다.</p>
+        <div class="print-contacts">
+            <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
+            <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+        </div>
+    </div>
+    <div class="print-pack print-page-2">
+        <div class="print-header">
+            <div class="logo"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHfgIX70O5k6Anuo0UgALIdaG9jSga9auHu3uyz0uEirylGPAJnjN_qQbvEGMUvPqUQf_g9FMNUHRxlDcUBf4vZ3Mpy4TnA9WxbmzWYK11gt2zuy_Irl4wctNFjcjLyPo0GPXV792o_J7L9guRMuDfeC1gy7USwywjYbECZgzcsHybuGRRAXAnO1eNmP8/s320/logo.png" alt="Tourmaker"></div>
+            <div class="doc-info">문서번호: TM-270315-JEJU · 2/2</div>
+        </div>
+        <div class="print-title-section"><h1>여행 준비물</h1></div>
+        <div class="print-pack-grid">
+            <div class="print-pack-card">
+                <h2>서류·탑승</h2>
+                <div class="print-check-item"><span class="print-check-box"></span>신분증 원본 (주민등록증·운전면허증·여권)</div>
+                <div class="print-check-item"><span class="print-check-box"></span>항공 안내 문자 · 예약 확인</div>
+                <div class="print-check-item"><span class="print-check-box"></span>여행자보험 확인</div>
+                <div class="print-check-item"><span class="print-check-box"></span>카드</div>
+            </div>
+            <div class="print-pack-card">
+                <h2>의류·건강</h2>
+                <div class="print-check-item"><span class="print-check-box"></span>3월 겉옷 · 바람막이</div>
+                <div class="print-check-item"><span class="print-check-box"></span>편한 신발</div>
+                <div class="print-check-item"><span class="print-check-box"></span>개인 상비약 · 멀미약</div>
+                <div class="print-check-item"><span class="print-check-box"></span>세면도구 · 접이식 우산</div>
+            </div>
+            <div class="print-pack-card">
+                <h2>전자기기</h2>
+                <div class="print-check-item"><span class="print-check-box"></span>충전기</div>
+                <div class="print-check-item"><span class="print-check-box"></span>보조배터리 (기내 휴대)</div>
+            </div>
+            <div class="print-pack-card">
+                <h2>이번 일정</h2>
+                <div class="print-check-item"><span class="print-check-box"></span>선글라스 · 모자</div>
+                <div class="print-check-item"><span class="print-check-box"></span>우도 배편용 얇은 겉옷</div>
+            </div>
+        </div>
+        <div class="print-checkin-box">
+            <h2>좌석·체크인 · 보조배터리</h2>
+            <p>원주 출발 시 진에어 국내선 · 온라인 체크인은 출발 24시간 전부터 30분 전까지입니다.</p>
+            <p>청주 출발 시 항공사 배정 후 가는 편·오는 편 체크인 시각을 안내합니다.</p>
+            <p>발권(E-티켓 발행) 완료 후 준비합니다. 카운터에서 일행 신분증을 함께 보여 주시면 이웃 좌석을 요청할 수 있습니다.</p>
+            <p>보조배터리·전자담배는 기내 휴대, 위탁 금지, 선반 보관 불가. 항공사 정책과 당일 공항 사정에 따라 달라질 수 있습니다.</p>
+        </div>
+        <div class="print-qr-box">
+            <img src="assets/images/guidebook-qr.png" alt="스마트 가이드북 QR코드" width="128" height="128">
+            <div>
+                <strong>스마트 가이드북</strong>
+                <p>스마트폰으로 스캔하면 스마트 가이드북을 열 수 있습니다.</p>
+                <div class="print-qr-url">https://indadady.github.io/270315_Jeju/</div>
+            </div>
+        </div>
+        <div class="print-contacts" style="margin-top:12px">
+            <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
+            <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+        </div>
+    </div>
+</div>
+
+<div class="md:hidden fixed bottom-0 w-full bg-white/95 border-t flex justify-around py-2 z-50 text-[10px] text-slate-500 no-print">
+    <a href="#home" class="flex flex-col items-center p-2 text-tm"><i class="fa-solid fa-house text-xl"></i>홈</a>
+    <a href="#map-section" class="flex flex-col items-center p-2"><i class="fa-solid fa-map-location-dot text-xl"></i>동선</a>
+    <a href="#schedule" class="flex flex-col items-center p-2"><i class="fa-regular fa-calendar-days text-xl"></i>일정표</a>
+    <a href="#check" class="flex flex-col items-center p-2"><i class="fa-solid fa-suitcase text-xl"></i>준비물</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.20/leaflet-maplibre-gl.js"></script>
+<script>
+const TEST_DATE = "";
+const EVENT_START = "2027-03-15";
+const EVENT_END = "2027-03-17";
+const EVENT_DAYS = { "2027-03-15":"day1", "2027-03-16":"day2", "2027-03-17":"day3" };
+const TM_GUIDEBOOK_SLUG = "270315_Jeju";
+const TM_GUIDEBOOK_NAME = "봄 제주 2박 3일";
+const TM_CLIENT_NAME = "봄 제주 2박 3일";
+document.querySelectorAll(".tm-client-name").forEach(el => { el.textContent = TM_CLIENT_NAME; });
+const PRINT_FILENAME = "270315_제주_일정표";
+const PAGE_TITLE = document.title;
+window.addEventListener("beforeprint", () => { document.title = PRINT_FILENAME; });
+window.addEventListener("afterprint", () => { document.title = PAGE_TITLE; });
+
+function getGuidebookToday() {
+    const q = new URLSearchParams(location.search).get("test_date");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    if (TEST_DATE) return TEST_DATE;
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+}
+function ymdDiffDays(a, b) {
+    const [ay, am, ad] = a.split("-").map(Number);
+    const [by, bm, bd] = b.split("-").map(Number);
+    return Math.round((Date.UTC(ay, am - 1, ad) - Date.UTC(by, bm - 1, bd)) / 86400000);
+}
+function getTodayDayKey() { return EVENT_DAYS[getGuidebookToday()] || null; }
+function activateDayTab(dayKey) {
+    const btn = document.querySelector(`.tab-btn[onclick*="'${dayKey}'"]`);
+    if (btn) openTab({ currentTarget: btn }, dayKey);
+}
+function goToTodaySchedule() {
+    const dayKey = getTodayDayKey();
+    if (dayKey) activateDayTab(dayKey);
+    document.getElementById("schedule")?.scrollIntoView({ behavior: "smooth" });
+}
+function goToTodayRoute() {
+    const dayKey = getTodayDayKey();
+    if (dayKey) filterMap(dayKey);
+    document.getElementById("map-section")?.scrollIntoView({ behavior: "smooth" });
+}
+function initEventDayUI() {
+    const bar = document.getElementById("event-day-bar");
+    if (!bar) return;
+    const dayKey = getTodayDayKey();
+    bar.classList.toggle("hidden", !dayKey);
+    document.body.classList.toggle("event-day", !!dayKey);
+    if (dayKey) {
+        activateDayTab(dayKey);
+        if (window.filterMap) filterMap(dayKey);
+    }
+}
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.textContent = message;
+    toast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl z-[100] text-sm font-bold";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2800);
+}
+function openTmInquiryModal() {
+    const m = document.getElementById("tm-inquiry-modal");
+    const smsLink = document.getElementById("tm-sms-inquiry-link");
+    if (smsLink) {
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const body = encodeURIComponent(`[${TM_GUIDEBOOK_NAME} 가이드북 보고 문의드립니다] 단체/모임명 / 희망지역 / 예상인원 / 출발시기 : `);
+        smsLink.href = `sms:010-4249-4026${isIOS ? "&" : "?"}body=${body}`;
+    }
+    m.classList.remove("hidden"); m.classList.add("flex");
+}
+function closeTmInquiryModal() {
+    const m = document.getElementById("tm-inquiry-modal");
+    m.classList.add("hidden"); m.classList.remove("flex");
+}
+function shareLink() {
+    const url = window.location.href;
+    const title = "제주 2박 3일 가이드북";
+    if (navigator.share) navigator.share({ title, url }).catch(()=>{});
+    else navigator.clipboard?.writeText(url).then(() => showToast("링크가 복사되었습니다."));
+}
+function isInAppBrowser() {
+    return /kakaotalk|naver|line\/|fbav|instagram|daumapps|everytimeapp|band\//.test(navigator.userAgent.toLowerCase());
+}
+function handlePrint() {
+    if (isInAppBrowser()) {
+        alert("이 앱에서는 인쇄가 어려워요.\n다른 브라우저나 PC에서 열어 주세요.");
+        return;
+    }
+    window.print();
+}
+function openTab(evt, tabId) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.remove("bg-tm","text-white","border-tm");
+        btn.classList.add("bg-white","text-slate-500","border-slate-200");
+    });
+    document.getElementById(tabId)?.classList.remove("hidden");
+    evt.currentTarget.classList.add("bg-tm","text-white","border-tm");
+    evt.currentTarget.classList.remove("bg-white","text-slate-500","border-slate-200");
+}
+
+const CHECK_KEY = "tm_jeju270315_check";
+const CHECK_ITEMS = [
+    "신분증 원본 (주민등록증·운전면허증·여권)",
+    "항공 안내 문자 · 예약 확인",
+    "여행자보험 확인",
+    "카드",
+    "3월 겉옷 · 바람막이",
+    "편한 신발",
+    "개인 상비약 · 멀미약",
+    "세면도구 · 접이식 우산",
+    "충전기",
+    "보조배터리 (기내 휴대)",
+    "선글라스 · 모자",
+    "우도 배편용 얇은 겉옷"
+];
+function renderChecklist() {
+    const c = document.getElementById("checklist-container");
+    if (!c) return;
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+    c.innerHTML = CHECK_ITEMS.map((label, idx) => {
+        const id = "chk_" + idx;
+        return `<label class="flex items-center gap-2 bg-slate-50 border rounded-lg px-3 py-2"><input type="checkbox" id="${id}" ${saved[id] ? "checked" : ""} class="h-4 w-4"><span class="text-sm">${label}</span></label>`;
+    }).join("");
+    c.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => {
+        const cur = JSON.parse(localStorage.getItem(CHECK_KEY) || "{}");
+        cur[cb.id] = cb.checked;
+        localStorage.setItem(CHECK_KEY, JSON.stringify(cur));
+    }));
+}
+function resetChecklist() { if (confirm("체크리스트를 초기화할까요?")) { localStorage.removeItem(CHECK_KEY); renderChecklist(); } }
+renderChecklist();
+(function(){
+    const memo = document.getElementById("travel-memo");
+    if (!memo) return;
+    const KEY = "tm_jeju270315_memo";
+    memo.value = localStorage.getItem(KEY) || "";
+    memo.addEventListener("input", () => localStorage.setItem(KEY, memo.value));
+})();
+
+(function initDateLogic() {
+    const today = getGuidebookToday();
+    const badge = document.getElementById("d-day-badge");
+    if (!badge) return;
+    badge.classList.remove("hidden");
+    if (today < EVENT_START) {
+        badge.textContent = `D-${ymdDiffDays(EVENT_START, today)}`;
+        badge.className = "bg-tm text-white text-[10px] px-2 py-0.5 rounded-full font-bold";
+    } else if (today <= EVENT_END) {
+        badge.textContent = `📍 ${ymdDiffDays(today, EVENT_START) + 1}일차 진행중`;
+        badge.className = "bg-rose-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold";
+    } else {
+        badge.textContent = "🏁 여정 종료";
+        badge.className = "bg-slate-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold";
+    }
+})();
+initEventDayUI();
+
+async function initTmViewCounter() {
+    const els = document.querySelectorAll(".tm-view-count-val");
+    if (!els.length) return;
+    const hitKey = "tm_hit_" + TM_GUIDEBOOK_SLUG;
+    const cacheKey = "tm_cnt_" + TM_GUIDEBOOK_SLUG;
+    const alreadyHit = sessionStorage.getItem(hitKey);
+    let count = null;
+    try {
+        const mode = alreadyHit ? "get" : "hit";
+        const res = await fetch(`https://abacus.jasoncameron.dev/${mode}/tourmaker.kr/${TM_GUIDEBOOK_SLUG}`);
+        if (res.ok) {
+            const data = await res.json();
+            if (typeof data.value === "number") { count = data.value; sessionStorage.setItem(hitKey, "1"); }
+        }
+    } catch (e) {}
+    if (count === null || count === 0) {
+        try {
+            const res2 = await fetch(`https://tally.yuki.sh/hits/tourmaker/${TM_GUIDEBOOK_SLUG}.json${alreadyHit ? "?mode=read" : ""}`);
+            if (res2.ok) {
+                const data2 = await res2.json();
+                const n = data2.visit ?? data2.hits ?? data2.count ?? data2.value;
+                if (typeof n === "number") { count = n; sessionStorage.setItem(hitKey, "1"); }
+            }
+        } catch (e) {}
+    }
+    if (count !== null && count > 0) localStorage.setItem(cacheKey, String(count));
+    else count = parseInt(localStorage.getItem(cacheKey) || "1", 10) || 1;
+    els.forEach(el => { el.textContent = Number(count).toLocaleString(); });
+}
+initTmViewCounter();
+
+function weatherMeta(code) {
+    if (code === 0) return ["☀️", "맑음"];
+    if (code === 1) return ["🌤️", "대체로 맑음"];
+    if (code === 2) return ["⛅", "구름"];
+    if (code === 3) return ["☁️", "흐림"];
+    if (code >= 95) return ["⛈️", "뇌우"];
+    if (code >= 80) return ["🌦️", "소나기"];
+    if (code >= 61) return ["☔", "비"];
+    if (code >= 51) return ["🌦️", "이슬비"];
+    return ["☁️", "흐림"];
+}
+function buildClothingNow({ temp, feel, minT, maxT, code, rainProb }) {
+    const parts = [];
+    if (maxT >= 20) parts.push(`낮 최고 ${maxT}℃·현재 ${temp}℃입니다. 가벼운 겉옷이면 걷기에 좋고, 해안과 우도에서는 바람이 있으니 바람막이를 챙기세요.`);
+    else if (maxT >= 14) parts.push(`낮 최고 ${maxT}℃·최저 ${minT}℃입니다. 아침저녁은 쌀쌀하니 얇은 니트나 바람막이를 겹쳐 입으세요.`);
+    else parts.push(`낮 최고 ${maxT}℃·최저 ${minT}℃로 쌀쌀합니다. 따뜻한 겉옷과 편한 신발을 준비하세요.`);
+    if (typeof feel === "number" && temp - feel >= 2) parts.push(`체감 ${feel}℃로 바닷바람이 더 차게 느껴질 수 있어요.`);
+    if (code >= 61 || (typeof rainProb === "number" && rainProb >= 50)) parts.push("비 예보가 있어요. 접이식 우산과 젖어도 되는 신발을 준비하세요.");
+    else if (code <= 1) parts.push("햇빛이 있는 날은 선글라스·모자가 도움이 됩니다.");
+    return parts.join(" ");
+}
+function clothingDayTips() {
+    return [
+        "무지개해안도로·우도: 바닷바람이 있습니다. 얇은 겉옷을 바로 꺼낼 수 있게 가방에 넣어 두세요.",
+        "카멜리아힐·성읍·에코랜드: 흙길과 돌길이 있어 편한 운동화가 좋습니다.",
+        "난타·아쿠아플라넷: 실내 냉난방이 있으니 벗고 입기 쉬운 겉옷이 편합니다.",
+        "우도 배편: 멀미가 있으면 출발 전에 멀미약을 준비하세요."
+    ];
+}
+function renderClothingTips(nowText) {
+    const nowEl = document.getElementById("weather-clothing-now");
+    const listEl = document.getElementById("weather-clothing-list");
+    if (nowEl) nowEl.textContent = nowText;
+    if (listEl) listEl.innerHTML = clothingDayTips().map(tip => `<li class="pl-3 relative before:content-['•'] before:absolute before:left-0 before:text-amber-700">${tip}</li>`).join("");
+}
+async function fetchWeather() {
+    const container = document.getElementById("weather-container");
+    if (!container) return;
+    const fallback = "3월 제주는 바람이 있고 아침저녁으로 쌀쌀합니다. 낮에는 가벼운 겉옷, 저녁에는 바람막이를 준비하세요.";
+    try {
+        const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=33.4996&longitude=126.5312&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,precipitation&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia/Seoul&forecast_days=5");
+        const data = await res.json();
+        const now = data.current || {};
+        const temp = Math.round(now.temperature_2m);
+        const feel = Math.round(now.apparent_temperature);
+        const code = now.weather_code;
+        const [emoji, label] = weatherMeta(code);
+        const nowBox = document.getElementById("weather-now");
+        if (nowBox && Number.isFinite(temp)) {
+            nowBox.classList.remove("hidden");
+            nowBox.innerHTML = `<p class="font-bold text-slate-800">${emoji} 지금 제주 ${temp}℃ · ${label}</p><p class="text-xs text-slate-500 mt-1">체감 ${feel}℃${now.precipitation ? " · 강수 " + now.precipitation + "mm" : ""}</p>`;
+        }
+        let html = "";
+        for (let i = 0; i < Math.min(5, data.daily.time.length); i++) {
+            const d = new Date(data.daily.time[i] + "T12:00:00");
+            const [dayEmoji, dayLabel] = weatherMeta(data.daily.weathercode[i]);
+            const rain = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[i] : null;
+            html += `<div class="bg-white p-2 rounded-xl border text-center text-xs"><p>${d.getMonth()+1}/${d.getDate()}</p><div class="text-xl">${dayEmoji}</div><p>${dayLabel}</p><p>${Math.round(data.daily.temperature_2m_min[i])}° / ${Math.round(data.daily.temperature_2m_max[i])}°</p>${rain !== null ? `<p class="text-[10px] text-slate-400 mt-0.5">비 ${rain}%</p>` : ""}</div>`;
+        }
+        container.innerHTML = html;
+        renderClothingTips(buildClothingNow({
+            temp, feel,
+            minT: Math.round(data.daily.temperature_2m_min[0]),
+            maxT: Math.round(data.daily.temperature_2m_max[0]),
+            code,
+            rainProb: data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : null
+        }));
+    } catch (e) {
+        container.innerHTML = "<p class='text-sm text-red-500 col-span-5 text-center'>날씨 정보를 불러오지 못했습니다.</p>";
+        renderClothingTips(fallback);
+    }
+}
+renderClothingTips("3월 제주는 바람이 있고 아침저녁으로 쌀쌀합니다. 낮에는 가벼운 겉옷, 저녁에는 바람막이를 준비하세요.");
+fetchWeather();
+
+let mapInited = false, currentMap = null, mapLayers = [], mapDrawSeq = 0, activeBus = null;
+const osrmCache = {};
+const spots = {
+    cju: { coords:[33.5113, 126.4930], title:"제주공항", color:"#64748b", icon:"✈️" },
+    rainbow: { coords:[33.5080, 126.4684], title:"무지개해안도로", color:"#0ea5e9", icon:"🌈" },
+    camellia: { coords:[33.2896, 126.3699], title:"카멜리아힐", color:"#ec4899", icon:"🌺" },
+    nanta: { coords:[33.4520, 126.5210], title:"난타공연", color:"#8b5cf6", icon:"🥁" },
+    hotel: { coords:[33.5075, 126.4703], title:"아모렉스", color:"#004098", icon:"🏨" },
+    seongsan: { coords:[33.4754, 126.9305], title:"성산포항", color:"#0284c7", icon:"⛴️" },
+    udo: { coords:[33.5073, 126.9550], title:"우도", color:"#0ea5e9", icon:"🏝️" },
+    aqua: { coords:[33.4332, 126.9274], title:"아쿠아플라넷", color:"#06b6d4", icon:"🐠" },
+    namu: { coords:[33.4787, 126.7036], title:"선녀와나무꾼", color:"#16a34a", icon:"🌲" },
+    seongeup: { coords:[33.3869, 126.8016], title:"성읍민속마을", color:"#b45309", icon:"🏘️" },
+    ecoland: { coords:[33.4475, 126.6717], title:"에코랜드", color:"#16a34a", icon:"🚂" }
+};
+const mapHints = {
+    all: "전체 여정 — 제주공항에서 섬 안을 돌고 다시 공항으로 돌아옵니다. 출발은 원주 또는 청주입니다.",
+    day1: "1일차 — 제주공항 → 무지개해안도로 → 카멜리아힐 → 난타공연 → 아모렉스",
+    day2: "2일차 — 아모렉스 → 성산포항 → 우도(배편) → 아쿠아플라넷 → 숙소",
+    day3: "3일차 — 숙소 → 선녀와나무꾼 → 성읍 → 에코랜드 → 제주공항"
+};
+const routes = {
+    all: { points:["cju","rainbow","camellia","nanta","hotel","seongsan","udo","aqua","namu","seongeup","ecoland","cju"], maxZoom:10, lines:[
+        { pts:["cju","rainbow","camellia","nanta","hotel","seongsan"], color:"#004098" },
+        { pts:["seongsan","udo","seongsan"], color:"#0284c7", mode:"boat" },
+        { pts:["seongsan","aqua","namu","seongeup","ecoland","cju"], color:"#004098" }
+    ]},
+    day1: { points:["cju","rainbow","camellia","nanta","hotel"], maxZoom:11, lines:[{ pts:["cju","rainbow","camellia","nanta","hotel"], color:"#0ea5e9" }] },
+    day2: { points:["hotel","seongsan","udo","aqua","hotel"], maxZoom:11, lines:[
+        { pts:["hotel","seongsan"], color:"#0284c7" },
+        { pts:["seongsan","udo","seongsan"], color:"#0ea5e9", mode:"boat" },
+        { pts:["seongsan","aqua","hotel"], color:"#0284c7" }
+    ]},
+    day3: { points:["hotel","namu","seongeup","ecoland","cju"], maxZoom:11, lines:[{ pts:["hotel","namu","seongeup","ecoland","cju"], color:"#16a34a" }] }
+};
+function isMobileView() { return window.matchMedia("(max-width: 768px)").matches; }
+function pathMeters(path) { let t=0; for (let i=1;i<path.length;i++) t += L.latLng(path[i-1]).distanceTo(L.latLng(path[i])); return t; }
+function formatApproxKm(m) { if (!m) return ""; if (m<800) return "약 "+Math.round(m/100)*100+"m"; const km=m/1000; return km<10 ? "약 "+(Math.round(km*2)/2)+"km" : "약 "+Math.round(km)+"km"; }
+function estimateSeconds(m, mode) { if (!m) return 0; if (mode==="boat") return m/(18/3.6); return m/(32/3.6); }
+function formatApproxTime(sec) { if (!sec) return ""; const min=Math.max(1, Math.ceil(sec/60)); if (min<55) return "약 "+Math.max(10, Math.ceil(min/5)*5)+"분"; const r=Math.ceil(min/10)*10; const h=Math.floor(r/60), m=r%60; return m? `약 ${h}시간 ${m}분` : `약 ${h}시간`; }
+function setMapDistance(fromKey, toKey, meters, seconds) {
+    const box = document.getElementById("map-distance");
+    if (!fromKey) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    document.getElementById("map-distance-leg").textContent = spots[fromKey].title + " → " + spots[toKey].title;
+    document.getElementById("map-distance-time").textContent = formatApproxTime(seconds);
+    document.getElementById("map-distance-km").textContent = formatApproxKm(meters);
+}
+function pinIcon(spot) {
+    return L.divIcon({ className:"custom-icon", html:`<div class="map-pin-wrap"><div class="map-pin-dot" style="background:${spot.color}">${spot.icon}</div><span class="map-pin-label">${spot.title}</span></div>`, iconSize:[110,52], iconAnchor:[55,16] });
+}
+function vehicleIcon(emoji, heading, zeroDeg) {
+    let rot = ((heading - zeroDeg) % 360 + 360) % 360; if (rot>180) rot -= 360;
+    let transform = `rotate(${rot}deg)`;
+    if (emoji==="🚌" && Math.abs(rot)>90) { const adj = rot>0 ? rot-180 : rot+180; transform = `scaleX(-1) rotate(${adj}deg)`; }
+    return L.divIcon({ className:"custom-icon", html:`<div class="map-bus" data-emoji="${emoji}" style="transform:${transform}">${emoji}</div>`, iconSize:[28,28], iconAnchor:[14,14] });
+}
+function bearingDeg(from, to) {
+    const lat1=from[0]*Math.PI/180, lat2=to[0]*Math.PI/180, dLng=(to[1]-from[1])*Math.PI/180;
+    const y=Math.sin(dLng)*Math.cos(lat2), x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLng);
+    return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function clearMapLayers() {
+    if (activeBus) activeBus._aborted = true; activeBus = null;
+    mapLayers.forEach(layer => { if (layer._aborted!==undefined) layer._aborted=true; currentMap.removeLayer(layer); });
+    mapLayers = [];
+}
+async function roadPath(pts) {
+    const key = pts.map(p => p.join(",")).join("|");
+    if (osrmCache[key]) return osrmCache[key];
+    try {
+        const coords = pts.map(p => `${p[1]},${p[0]}`).join(";");
+        const res = await fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`);
+        const data = await res.json();
+        if (data.code==="Ok" && data.routes && data.routes[0]) {
+            const packed = { path: data.routes[0].geometry.coordinates.map(([lng,lat]) => [lat,lng]), meters: data.routes[0].distance, seconds: data.routes[0].duration };
+            osrmCache[key] = packed; return packed;
+        }
+    } catch (e) {}
+    const meters = pathMeters(pts);
+    return { path: pts, meters, seconds: estimateSeconds(meters, "drive") };
+}
+function lineDuration(px, routeKey) {
+    const mobile = isMobileView(), allView = routeKey==="all";
+    const min = mobile ? (allView?2400:4200) : (allView?1500:2400);
+    const max = mobile ? (allView?4200:8400) : (allView?2800:4600);
+    return Math.max(min, Math.min(max, px / (mobile ? (allView?0.14:0.08) : 0.16)));
+}
+function fitLeg(bounds, maxZoom) {
+    return new Promise(resolve => {
+        if (!currentMap) { resolve(); return; }
+        const target = currentMap._getBoundsCenterZoom(bounds, { padding:[48,48], maxZoom });
+        const same = Math.abs(currentMap.getZoom()-target.zoom)<0.05 && currentMap.getCenter().distanceTo(target.center)<12;
+        if (same) { resolve(); return; }
+        let done=false; const finish=()=>{ if(done) return; done=true; currentMap.off("moveend", finish); resolve(); };
+        currentMap.once("moveend", finish);
+        currentMap.fitBounds(bounds, { padding:[48,48], maxZoom, duration:0.45 });
+        setTimeout(finish, 900);
+    });
+}
+function moveMarkerAlong(marker, polyline, latlngs, duration) {
+    return new Promise(resolve => {
+        if (!marker || !latlngs || latlngs.length<2) { resolve(); return; }
+        const dists=[0]; let total=0;
+        for (let i=1;i<latlngs.length;i++){ total += L.latLng(latlngs[i-1]).distanceTo(L.latLng(latlngs[i])); dists.push(total); }
+        if (!total) { resolve(); return; }
+        const start = performance.now();
+        const ease = t => t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+        const zeroDeg = marker._zeroDeg || 90;
+        function frame(now) {
+            if (marker._aborted) { resolve(); return; }
+            const t = Math.min(1, (now-start)/duration);
+            const target = total * ease(t);
+            let i=1; while (i<dists.length && dists[i]<target) i++;
+            const a=latlngs[i-1], b=latlngs[Math.min(i, latlngs.length-1)];
+            const span=(dists[i]-dists[i-1])||1, f=Math.max(0, Math.min(1, (target-dists[i-1])/span));
+            const pos=[a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f];
+            marker.setLatLng(pos);
+            if (polyline) { const drawn=latlngs.slice(0, Math.max(i,1)); drawn.push(pos); polyline.setLatLngs(drawn); }
+            let aim=b; for (let k=i;k<latlngs.length;k++){ if (L.latLng(a).distanceTo(L.latLng(latlngs[k]))>=40){ aim=latlngs[k]; break; } }
+            const useHeading = bearingDeg(a, aim);
+            const el = marker.getElement()?.querySelector(".map-bus");
+            if (el) {
+                const emoji = el.dataset.emoji || "🚌";
+                let rot=((useHeading-zeroDeg)%360+360)%360; if (rot>180) rot-=360;
+                el.style.transform = (emoji==="🚌" && Math.abs(rot)>90) ? `scaleX(-1) rotate(${rot>0?rot-180:rot+180}deg)` : `rotate(${rot}deg)`;
+            }
+            if (t<1) requestAnimationFrame(frame); else resolve();
+        }
+        requestAnimationFrame(frame);
+    });
+}
+function mapZoom(delta) { if (currentMap) currentMap.setZoom(currentMap.getZoom()+delta); }
+async function drawMap(routeKey) {
+    if (!currentMap) return;
+    const seq = ++mapDrawSeq;
+    clearMapLayers();
+    const routeData = routes[routeKey] || routes.all;
+    document.getElementById("map-hint").textContent = mapHints[routeKey] || "";
+    setMapDistance("", "", 0, 0);
+    const bounds = L.latLngBounds(routeData.points.map(k => spots[k].coords));
+    currentMap.fitBounds(bounds, { padding:[50,50], maxZoom: routeData.maxZoom || 11 });
+    setTimeout(() => currentMap.invalidateSize(), 120);
+    const legs = [];
+    (routeData.lines || []).forEach(lineDef => {
+        for (let i=0;i<lineDef.pts.length-1;i++) legs.push({ from: lineDef.pts[i], to: lineDef.pts[i+1], color: lineDef.color, mode: lineDef.mode || "drive" });
+    });
+    const packed = await Promise.all(legs.map(async leg => {
+        if (leg.mode==="boat") {
+            const path = [spots[leg.from].coords, spots[leg.to].coords];
+            const meters = pathMeters(path);
+            return { path, meters, seconds: estimateSeconds(meters, "boat") };
+        }
+        return roadPath([spots[leg.from].coords, spots[leg.to].coords]);
+    }));
+    if (seq !== mapDrawSeq) return;
+    packed.forEach(item => item.path.forEach(pt => bounds.extend(pt)));
+    currentMap.fitBounds(bounds, { padding:[50,50], maxZoom: routeData.maxZoom || 11 });
+    await new Promise(r => setTimeout(r, 280));
+    if (seq !== mapDrawSeq) return;
+    const ghost = L.polyline(packed.map(item => item.path).flat(), { color:"#94a3b8", weight:4, opacity:0.22 }).addTo(currentMap);
+    mapLayers.push(ghost);
+    const placed = new Set();
+    const addPin = key => { if (placed.has(key)) return; placed.add(key); const m = L.marker(spots[key].coords, { icon: pinIcon(spots[key]), zIndexOffset:200 }).addTo(currentMap); mapLayers.push(m); };
+    addPin(legs[0].from);
+    const startMode = legs[0].mode;
+    const startEmoji = startMode==="boat" ? "⛴️" : "🚌";
+    const bus = L.marker(spots[legs[0].from].coords, { icon: vehicleIcon(startEmoji, bearingDeg(spots[legs[0].from].coords, spots[legs[0].to].coords), 90), zIndexOffset:900 }).addTo(currentMap);
+    bus._aborted = false; bus._zeroDeg = 90; activeBus = bus; mapLayers.push(bus);
+    for (let i=0;i<legs.length;i++) {
+        if (seq !== mapDrawSeq) return;
+        const leg = legs[i], path = packed[i].path;
+        setMapDistance(leg.from, leg.to, packed[i].meters, packed[i].seconds);
+        const emoji = leg.mode==="boat" ? "⛴️" : "🚌";
+        bus._zeroDeg = 90;
+        const busEl = bus.getElement()?.querySelector(".map-bus");
+        if (busEl) { busEl.dataset.emoji = emoji; busEl.textContent = emoji; }
+        await fitLeg(L.latLngBounds(path), 12);
+        if (seq !== mapDrawSeq) return;
+        const poly = L.polyline([path[0], path[0]], { color: leg.color, weight: leg.mode==="drive"?5:3, dashArray: leg.mode==="boat" ? "10 8" : null }).addTo(currentMap);
+        mapLayers.push(poly);
+        let px=0; for (let p=1;p<path.length;p++){ const a=currentMap.latLngToContainerPoint(path[p-1]), b=currentMap.latLngToContainerPoint(path[p]); px += Math.hypot(b.x-a.x, b.y-a.y); }
+        await moveMarkerAlong(bus, poly, path, lineDuration(px||400, routeKey));
+        if (seq !== mapDrawSeq) return;
+        addPin(leg.to);
+        await new Promise(r => setTimeout(r, isMobileView()?420:260));
+    }
+    if (seq !== mapDrawSeq) return;
+    const local = routeData.points.map(k => spots[k].coords);
+    if (local.length) currentMap.fitBounds(L.latLngBounds(local), { padding:[40,40], maxZoom:12 });
+    if (bus && currentMap.hasLayer(bus)) currentMap.removeLayer(bus);
+    mapLayers = mapLayers.filter(layer => layer !== bus);
+    if (activeBus===bus) activeBus=null;
+}
+function initMap(initialKey) {
+    if (mapInited || !window.L) return;
+    mapInited = true;
+    currentMap = L.map("map", { scrollWheelZoom:false, zoomControl:false });
+    if (typeof L.maplibreGL === "function") L.maplibreGL({ style: "https://tiles.openfreemap.org/styles/positron" }).addTo(currentMap);
+    else L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom:19, attribution:"Tiles &copy; Esri" }).addTo(currentMap);
+    const startKey = initialKey || getTodayDayKey() || (isMobileView() ? "day1" : "all");
+    filterMap(startKey);
+}
+window.filterMap = function(day) {
+    document.querySelectorAll(".map-btn").forEach(btn => { btn.classList.remove("bg-slate-800","text-white"); btn.classList.add("bg-white","text-slate-600"); });
+    const targetBtn = document.getElementById("btn-map-"+day);
+    if (targetBtn) { targetBtn.classList.remove("bg-white","text-slate-600"); targetBtn.classList.add("bg-slate-800","text-white"); }
+    if (!currentMap) { initMap(day); return; }
+    drawMap(day);
+};
+const mapSection = document.getElementById("map-section");
+if (mapSection) new IntersectionObserver((entries) => { if (entries[0].isIntersecting) { initMap(); } }, { threshold: 0.1 }).observe(mapSection);
+
+(function initSecurityShield() {
+    const isEditable = el => { if (!el) return false; const tag=(el.tagName||"").toUpperCase(); return tag==="INPUT"||tag==="TEXTAREA"||el.isContentEditable; };
+    document.addEventListener("contextmenu", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("selectstart", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("dragstart", e => { if (!isEditable(e.target)) e.preventDefault(); });
+    document.addEventListener("keydown", e => {
+        if (isEditable(e.target)) return;
+        const key=(e.key||"").toUpperCase(), mod=e.ctrlKey||e.metaKey;
+        if (key==="F12" || (mod && e.shiftKey && ["I","J","C"].includes(key)) || (mod && ["C","U","S"].includes(key))) e.preventDefault();
+    });
+})();
+
+(function initSmartSecurityLock() {
+    const VALID_PASSWORDS = [EVENT_START.slice(5,7)+EVENT_START.slice(8,10)];
+    function setLockVisible(on) {
+        const modal = document.getElementById("guidebook-lock-modal");
+        if (!modal) return;
+        modal.classList.toggle("hidden", !on);
+        modal.classList.toggle("flex", on);
+        document.documentElement.style.overflow = on ? "hidden" : "";
+        document.body.style.overflow = on ? "hidden" : "";
+    }
+    function shouldRequirePassword() {
+        const today = getGuidebookToday();
+        if (ymdDiffDays(EVENT_START, today) > 14) return true;
+        if (today > EVENT_END) return true;
+        return false;
+    }
+    function unlockStorageKey(today) {
+        if (today > EVENT_END) return "tm_unlocked_after_" + EVENT_END;
+        return "tm_unlocked_" + EVENT_START;
+    }
+    function checkLockCondition() {
+        const today = getGuidebookToday();
+        const unlocked = localStorage.getItem(unlockStorageKey(today)) === "true";
+        if (shouldRequirePassword() && !unlocked) {
+            setLockVisible(true);
+            const input = document.getElementById("lock-password-input");
+            if (input) setTimeout(() => input.focus(), 80);
+        } else setLockVisible(false);
+    }
+    window.verifyGuidebookPassword = function () {
+        const inputEl = document.getElementById("lock-password-input");
+        const errorMsg = document.getElementById("lock-error-msg");
+        const inputVal = (inputEl?.value || "").trim();
+        if (VALID_PASSWORDS.includes(inputVal)) {
+            localStorage.setItem(unlockStorageKey(getGuidebookToday()), "true");
+            if (errorMsg) errorMsg.classList.add("hidden");
+            setLockVisible(false);
+            showToast("인증되었습니다. 가이드북을 열람합니다.");
+        } else {
+            if (errorMsg) errorMsg.classList.remove("hidden");
+            if (inputEl) inputEl.select();
+        }
+    };
+    document.getElementById("lock-password-input")?.addEventListener("keydown", e => { if (e.key==="Enter") { e.preventDefault(); window.verifyGuidebookPassword(); } });
+    if (document.readyState==="loading") document.addEventListener("DOMContentLoaded", checkLockCondition);
+    else checkLockCondition();
+})();
+
+(function initTourmakerIpNotice() {
+    if (window.__TM_IP_NOTICE__) return;
+    window.__TM_IP_NOTICE__ = true;
+    try {
+        console.log("%c⛔ TOURMAKER SMART GUIDEBOOK — 지적재산권 보호 문서", "color:#fff;background:#004098;font-weight:800;padding:10px 14px;border-radius:6px;font-size:13px;");
+        console.log("%c본 문서의 HTML·CSS·JS 구조, UI/UX, 인쇄 레이아웃, ESG 대시보드, D-14 보안 잠금, 지도 동선, 문의 모달 등은 (주)투어메이커의 고유 저작물입니다.\n한국저작권위원회 저작권 등록번호 C-2026-059022 (등록일 2026.11.12)\n무단 복제·소스 도용·재배포·유사 서비스 제작 시 민·형사상 법적 조치가 진행될 수 있습니다.\n© 2026 이재명 · 투어메이커 · tourmaker.kr", "color:#004098;font-weight:600;line-height:1.7;font-size:12px;");
+    } catch (e) {}
+    if (!document.querySelector('[data-tm-ip-trap="C-2026-059022"]')) {
+        const trap = document.createElement("div");
+        trap.className = "tm-ip-fingerprint tm-sgb-core-v2026";
+        trap.setAttribute("data-tm-ip-trap", "C-2026-059022");
+        trap.setAttribute("aria-hidden", "true");
+        trap.style.cssText = "position:absolute;left:-99999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;";
+        trap.textContent = "TOURMAKER_IP_PROTECTED_C-2026-059022";
+        document.body.appendChild(trap);
+    }
+})();
+</script>
+</body>
+</html>
