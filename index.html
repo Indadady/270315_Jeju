@@ -589,8 +589,8 @@
                     <a href="tel:01094437881" class="font-bold text-blue-200">010-9443-7881</a>
                     <p class="mt-4 text-sm text-blue-100">조혁 이사</p>
                     <a href="tel:01042494026" class="font-bold text-blue-200">010-4249-4026</a>
-                    <p class="mt-4">현지 가이드 · 미정</p>
-                    <p class="text-sm text-blue-200">가이드 미정</p>
+                    <p class="mt-4" data-tm-local-guide>현지 가이드 · 미정</p>
+                    <p class="text-sm text-blue-200" data-tm-local-guide>가이드 미정</p>
                     <p class="mt-4 text-sm text-blue-100">모집·일정 문의는 정두영 이사, 이재명 대표에게 연락해 주세요.</p>
                 </div>
                 <div class="bg-slate-50 p-7 rounded-3xl border">
@@ -754,7 +754,7 @@
             <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
             <span><span class="pc-role">대표</span>이재명 010-9443-7881</span>
             <span><span class="pc-role">조혁 이사</span>010-4249-4026</span>
-            <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+            <span><span class="pc-role">현지가이드</span><span data-tm-local-guide>가이드 미정</span></span>
             <span><span class="pc-role">숙소</span>아모렉스 064-711-0125</span>
         </div>
         <div class="print-footer-box">
@@ -821,7 +821,7 @@
             <span><span class="pc-role">담당</span>정두영 이사 010-3841-1361</span>
             <span><span class="pc-role">대표</span>이재명 010-9443-7881</span>
             <span><span class="pc-role">조혁 이사</span>010-4249-4026</span>
-            <span><span class="pc-role">현지가이드</span>가이드 미정</span>
+            <span><span class="pc-role">현지가이드</span><span data-tm-local-guide>가이드 미정</span></span>
         </div>
         <div class="print-footer-box">
             <div class="print-brand-link">[System Powered by TOURMAKER]</div>
@@ -1407,6 +1407,83 @@ if (mapSection) new IntersectionObserver((entries) => { if (entries[0].isInterse
         document.body.appendChild(trap);
     }
 })();
+</script>
+<script>
+(function applyLocalGuidePrivacy() {
+    function guidebookToday() {
+        if (typeof getGuidebookToday === "function") return getGuidebookToday();
+        var q = new URLSearchParams(location.search).get("test_date");
+        if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+        if (typeof TEST_DATE === "string" && TEST_DATE) return TEST_DATE;
+        return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
+    }
+    function placeholder(text) {
+        var t = String(text || "").replace(/\s+/g, " ").trim();
+        if (!t) return true;
+        if (/\d{2,}/.test(t)) return false;
+        return /미정|추후|별도 안내|해당 없음/.test(t);
+    }
+    function maskElement(el) {
+        var links = [];
+        if (el.matches && el.matches("a[href]")) links.push(el);
+        el.querySelectorAll("a[href]").forEach(function(a) { links.push(a); });
+        links.forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            if (/^(tel|sms):/i.test(href)) {
+                a.removeAttribute("href");
+                a.removeAttribute("onclick");
+            }
+        });
+        el.textContent = "****";
+        el.removeAttribute("data-tm-local-phone");
+        el.removeAttribute("data-tm-local-name");
+        el.removeAttribute("title");
+        el.removeAttribute("aria-label");
+    }
+    function run() {
+        var end = (typeof EVENT_END === "string" && EVENT_END) ? EVENT_END : "";
+        if (!end || guidebookToday() <= end) return;
+        var secrets = [];
+        document.querySelectorAll("[data-tm-local-guide]").forEach(function(el) {
+            var phone = el.getAttribute("data-tm-local-phone") || "";
+            var name = el.getAttribute("data-tm-local-name") || "";
+            var href = el.getAttribute("href") || "";
+            var text = el.textContent || "";
+            if (phone) secrets.push(phone);
+            if (name) secrets.push(name);
+            var hasSecret = !!(phone || name || /(?:tel|sms):/i.test(href) || /\d{3,}/.test(text + " " + href));
+            if (!hasSecret && placeholder(text)) return;
+            maskElement(el);
+        });
+        if (!secrets.length) return;
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+            var value = node.nodeValue || "";
+            var next = value;
+            secrets.forEach(function(secret) {
+                if (!secret || secret.length < 2) return;
+                next = next.split(secret).join("****");
+                var digits = secret.replace(/\D/g, "");
+                if (digits.length >= 8) next = next.split(digits).join("****");
+            });
+            if (next !== value) node.nodeValue = next;
+        }
+        document.querySelectorAll("a[href]").forEach(function(a) {
+            var href = a.getAttribute("href") || "";
+            secrets.forEach(function(secret) {
+                var digits = String(secret).replace(/\D/g, "");
+                if (digits.length >= 8 && href.replace(/\D/g, "").indexOf(digits) !== -1) {
+                    a.removeAttribute("href");
+                }
+            });
+        });
+    }
+    window.applyLocalGuidePrivacy = run;
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+})();
+
 </script>
 </body>
 </html>
